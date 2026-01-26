@@ -5,6 +5,7 @@ import numpy as np
 import time
 import os
 from dotenv import load_dotenv
+import Euclidean
 
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
@@ -76,6 +77,7 @@ def count_fingers(landmarks_list):
 
     tip_ids = [4, 8, 12, 16, 20]  # thumb, index, middle, ring, pinky
     fingers = []
+
 
     # Ngón cái: dùng x (phù hợp khi tay hướng phải/trái)
     if landmarks[tip_ids[0]].x > landmarks[tip_ids[0] - 1].x:

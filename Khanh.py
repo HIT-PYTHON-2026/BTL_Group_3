@@ -5,6 +5,7 @@ import Euclidean
 # import mediapipe as mp
 # from mediapipe.tasks import python
 # from mediapipe.tasks.python import vision
+import Euclidean
 
 load_dotenv()
 
@@ -46,7 +47,6 @@ def detect_hands_new_api(frame):
     # Vẽ landmarks
     if detection_result.hand_landmarks:
         for hand_landmarks in detection_result.hand_landmarks:
-            print(Euclidean.calculate_threshold(hand_landmarks))
             # Vẽ các điểm landmarks
             for landmark in hand_landmarks:
                 x = int(landmark.x * frame.shape[1])
@@ -89,6 +89,8 @@ def count_fingers_new_api(hand_landmarks, handedness):
     fingers = []
 
     is_right = handedness[0].category_name == "Right"
+    hand_landmarks2 = Euclidean.normalize(hand_landmarks)
+    print("Khoảng cách: ",Euclidean.calculate_distance(hand_landmarks2[4], hand_landmarks2[8]))
 
     # Thumb
     if is_right:

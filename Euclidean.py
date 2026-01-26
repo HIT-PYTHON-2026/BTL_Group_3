@@ -15,3 +15,16 @@ def calculate_threshold(hand_landmarks):
     pinky_mcp = hand_landmarks[17]       #Gốc ngón út
     return calculate_distance(index_mcp, pinky_mcp)
 
+def normalize(hand_landmarks):
+    threshold = calculate_threshold(hand_landmarks)
+    thumb = hand_landmarks[0]
+    for landmark in hand_landmarks:
+        landmark.x -= thumb.x
+        landmark.y -= thumb.y
+        landmark.z -= thumb.z
+
+    for landmark in hand_landmarks:
+        landmark.x /= threshold
+        landmark.y /= threshold
+        landmark.z /= threshold
+    return hand_landmarks
