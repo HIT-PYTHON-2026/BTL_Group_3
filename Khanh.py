@@ -6,6 +6,7 @@ import Euclidean
 # from mediapipe.tasks import python
 # from mediapipe.tasks.python import vision
 import Euclidean
+from LogicClick import *
 
 load_dotenv()
 
@@ -73,6 +74,8 @@ def detect_hands_new_api(frame):
             # Đếm số ngón tay
             finger_count = count_fingers_new_api(hand_landmarks, detection_result.handedness[
                 detection_result.hand_landmarks.index(hand_landmarks)])
+            finger_count = SingleClick.count_fingers(hand_landmarks)
+
 
             # Hiển thị số ngón tay
             h, w = frame.shape[:2]
@@ -89,8 +92,8 @@ def count_fingers_new_api(hand_landmarks, handedness):
     fingers = []
 
     is_right = handedness[0].category_name == "Right"
-    hand_landmarks2 = Euclidean.normalize(hand_landmarks)
-    print("Khoảng cách: ",Euclidean.calculate_distance(hand_landmarks2[4], hand_landmarks2[8]))
+    # hand_landmarks2 = Euclidean.normalize(hand_landmarks)
+    print("Khoảng cách: ",Euclidean.calculate_distance(hand_landmarks[4], hand_landmarks[8]))
 
     # Thumb
     if is_right:

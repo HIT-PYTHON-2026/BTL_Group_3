@@ -5,10 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="acfc7da1-6ba9-4a61-a068-37b4bac9f696" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/LogicClick/SingleClick.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Euclidean.py" beforeDir="false" afterPath="$PROJECT_DIR$/Euclidean.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Khanh.py" beforeDir="false" afterPath="$PROJECT_DIR$/Khanh.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LogicClick.py" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,7 +38,9 @@
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Python.BTL-PYTHON.executor": "Run",
+    "Python.Euclidean.executor": "Run",
     "Python.Khanh.executor": "Run",
+    "Python.LogicClick.executor": "Run",
     "Python.main.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
@@ -47,6 +50,11 @@
     "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\lam05\Downloads\HIT\BTL_Python_Private\LogicClick" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
