@@ -6,9 +6,15 @@ import Euclidean
 # from mediapipe.tasks import python
 # from mediapipe.tasks.python import vision
 import Euclidean
-from LogicClick import *
+from datetime import datetime
+from LogicClick.DoubleClick import DoubleClick
+from LogicClick import SingleClick
 
 load_dotenv()
+doubleClick = DoubleClick()
+
+last_frame_right_click = False
+last_frame_left_click = False
 
 try:
     import mediapipe as mp
@@ -87,13 +93,37 @@ def detect_hands_new_api(frame):
     return frame, detection_result
 
 def count_fingers_new_api(hand_landmarks, handedness):
+    global last_frame_right_click
+    global last_frame_left_click
+
     """Đếm số ngón tay"""
     tip_ids = [4, 8, 12, 16, 20]
     fingers = []
 
     is_right = handedness[0].category_name == "Right"
     # hand_landmarks2 = Euclidean.normalize(hand_landmarks)
-    print("Khoảng cách: ",Euclidean.calculate_distance(hand_landmarks[4], hand_landmarks[8]))
+    # print("Khoảng cách: ",Euclidean.calculate_distance(hand_landmarks[4], hand_landmarks[8]))
+
+    #Logic Double Click
+    #Cần kiểm tra xem frame trước có phải right click không, phải chuyển trạng thái từ False -> True 2 lần thì mới tính là double click
+    if (SingleClick.right_click(hand_landmarks)):
+        if (last_frame_right_click == False):
+            last_frame_right_click = True
+            print("Right Click")
+            # print (Euclidean.calculate_distance(hand_landmarks[4], hand_landmarks[8]))
+            if (doubleClick.update(True, datetime.now())):
+                print ("Double Click")
+    else:
+        # print ("No")
+        last_frame_right_click = False
+
+    #Logic left click
+    if (SingleClick.left_click(hand_landmarks)):
+        if (last_frame_left_click == False):
+            last_frame_left_click = True
+            print ("Left Click")
+    else:
+        last_frame_left_click = False
 
     # Thumb
     if is_right:
@@ -163,7 +193,7 @@ def main():
                 else:
                     hand_count = len(results.multi_hand_landmarks) if results.multi_hand_landmarks else 0
 
-                print(f"FPS: {fps:.2f} | Hands detected: {hand_count}")
+                # print(f"FPS: {fps:.2f} | Hands detected: {hand_count}")
 
             # Hiển thị số bàn tay
             if USE_NEW_API:

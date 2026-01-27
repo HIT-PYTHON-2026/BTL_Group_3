@@ -5,11 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="acfc7da1-6ba9-4a61-a068-37b4bac9f696" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/LogicClick/SingleClick.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Euclidean.py" beforeDir="false" afterPath="$PROJECT_DIR$/Euclidean.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Khanh.py" beforeDir="false" afterPath="$PROJECT_DIR$/Khanh.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LogicClick.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LogicClick/DoubleClick.py" beforeDir="false" afterPath="$PROJECT_DIR$/LogicClick/DoubleClick.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LogicClick/SingleClick.py" beforeDir="false" afterPath="$PROJECT_DIR$/LogicClick/SingleClick.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,6 +40,7 @@
     "Python.Euclidean.executor": "Run",
     "Python.Khanh.executor": "Run",
     "Python.LogicClick.executor": "Run",
+    "Python.SingleClick.executor": "Run",
     "Python.main.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",

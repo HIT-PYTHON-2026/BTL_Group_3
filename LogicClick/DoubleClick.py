@@ -18,7 +18,7 @@ class DoubleClick:
         # click thứ hai
         delta = current_time - self.last_click_time
 
-        if delta <= self.threshold:
+        if delta.total_seconds() <= self.threshold:
             self.last_click_time = None
             return True
         else:
