@@ -1,0 +1,5 @@
+- Tay phải di chuyển con trỏ
+- Tay trái điều khiển logic click chuột
+	+ Left Click: Đầu ngón cái và đầu ngón trỏ chạm nhau (index 4 và 8 theo landmarks)
+	+ Right Click: Đầu ngón cái chạm vào gốc ngón trỏ (index 4 và 5 theo landmarks)
+	+ Double Click: Left Click 2 lần liên tiếp (2 lần cách nhau < 0.3s)
