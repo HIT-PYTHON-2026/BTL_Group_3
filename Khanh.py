@@ -9,6 +9,7 @@ import Euclidean
 from datetime import datetime
 from LogicClick.DoubleClick import DoubleClick
 from LogicClick import SingleClick
+import pyautogui
 
 load_dotenv()
 doubleClick = DoubleClick()
@@ -152,10 +153,17 @@ def main():
     print("HAND DETECTION VỚI DROIDCAM")
     print("=" * 50)
 
+    screen_width, screen_height = pyautogui.size()
+    print(screen_width, screen_height)
+
     # Kết nối đến DroidCam
     cap = connect_to_droidcam()
     if cap is None:
         return
+
+    cam_width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+    cam_height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    print(cam_width, cam_height)
 
     # Thiết lập độ phân giải và FPS (giam de giam do tre)
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, 320)

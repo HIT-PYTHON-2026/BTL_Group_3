@@ -14,9 +14,16 @@ from mediapipe.tasks.python import vision
 pyautogui.FAILSAFE = False
 pyautogui.PAUSE = 0.01  # Giảm độ trễ nhỏ
 
+#Vị trí tay trong frame trước
+prev_hand_x = prev_hand_y = None
+
+
 # Biến EMA smoothing
-prev_x = prev_y = None
 smoothing_factor = 0.2
+prev_dx = prev_dy = 0.0
+
+#Biến độ nhạy
+gain = 4
 
 # --- KHỞI TẠO HAND LANDMARKER (Tasks API) ---
 BaseOptions = python.BaseOptions
@@ -96,7 +103,10 @@ def count_fingers(landmarks_list):
 
 
 def main():
-    global prev_x, prev_y
+    global prev_hand_x, prev_hand_y
+    global prev_dx, prev_dy
+
+    cursor_x, cursor_y = pyautogui.position()
 
     print("=" * 60)
     print("HAND TRACKING MOUSE CONTROL - MediaPipe Tasks API (2026 compatible)")
@@ -144,30 +154,39 @@ def main():
                 index_tip = hand_landmarks[8]
 
                 screen_w, screen_h = pyautogui.size()
-                margin = 0.1
-                nav_start_x = screen_w * margin
-                nav_end_x   = screen_w * (1 - margin)
-                nav_start_y = screen_h * margin
-                nav_end_y   = screen_h * (1 - margin)
 
-                target_x = np.interp(index_tip.x, [0, 1], [nav_start_x, nav_end_x])
-                target_y = np.interp(index_tip.y, [0, 1], [nav_start_y, nav_end_y])
-
-                # EMA làm mượt chuyển động
-                if prev_x is None:
-                    prev_x, prev_y = target_x, target_y
+                # Frame đầu tiên: chỉ lưu vị trí tay
+                if prev_hand_x is None:
+                    prev_hand_x = index_tip.x
+                    prev_hand_y = index_tip.y
                 else:
-                    prev_x = smoothing_factor * target_x + (1 - smoothing_factor) * prev_x
-                    prev_y = smoothing_factor * target_y + (1 - smoothing_factor) * prev_y
+                    # Delta tay (tọa độ chuẩn hóa)
+                    dx = index_tip.x - prev_hand_x
+                    dy = index_tip.y - prev_hand_y
 
-                pyautogui.moveTo(int(prev_x), int(prev_y), duration=0)
+                    # EMA làm mượt delta
+                    dx = smoothing_factor * dx + (1 - smoothing_factor) * prev_dx
+                    dy = smoothing_factor * dy + (1 - smoothing_factor) * prev_dy
+                    prev_dx, prev_dy = dx, dy
 
-                # Đếm ngón & click nếu = 1
-                finger_count = count_fingers(result.hand_landmarks)
+                    # Khuếch đại delta → tăng độ nhạy
+                    cursor_x += dx * screen_w * gain
+                    cursor_y += dy * screen_h * gain
 
-                if finger_count == 1:
-                    pyautogui.click()
-                    time.sleep(0.15)  # Tránh click liên tục
+                    # Giữ chuột trong màn hình
+                    cursor_x = max(0, min(screen_w, cursor_x))
+                    cursor_y = max(0, min(screen_h, cursor_y))
+
+                    # Di chuyển chuột
+                    pyautogui.moveTo(int(cursor_x), int(cursor_y), duration=0)
+
+                    # Cập nhật tay cũ
+                    prev_hand_x = index_tip.x
+                    prev_hand_y = index_tip.y
+
+                    # Đếm ngón & click nếu = 1
+                    finger_count = count_fingers(result.hand_landmarks)
+
 
         # Hiển thị số ngón + FPS
         cv2.putText(frame, f"Fingers: {finger_count}", (10, 70),
