@@ -64,12 +64,12 @@ def count_fingers(hand_landmarks):
     return sum(fingers)
 
 def right_click(hand_landmarks):
-    if Euclidean.calculate_distance(hand_landmarks[4], hand_landmarks[8]) <= 0.05:
+    if Euclidean.calculate_distance(hand_landmarks[4], hand_landmarks[5]) <= 0.05:
         return True
     else: return False
 
 def left_click(hand_landmarks):
-    if Euclidean.calculate_distance(hand_landmarks[4], hand_landmarks[12]) <= 0.05:
+    if Euclidean.calculate_distance(hand_landmarks[4], hand_landmarks[8]) <= 0.05:
         return True
     else:
         return False

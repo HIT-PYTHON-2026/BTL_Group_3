@@ -6,9 +6,19 @@ import time
 import os
 from dotenv import load_dotenv
 import Euclidean
+from datetime import datetime
+from LogicClick.DoubleClick import DoubleClick
+from LogicClick import SingleClick
 
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
+
+# Khởi tạo object DoubleClick
+doubleClick = DoubleClick()
+
+#Khởi tạo biến click để tránh spam click
+last_frame_left_click = False
+last_frame_right_click = False
 
 # Tắt failsafe pyautogui (cẩn thận, chỉ dùng trong test)
 pyautogui.FAILSAFE = False
@@ -36,7 +46,7 @@ model_path = "hand_landmarker.task"  # Tự động tải về nếu chưa có (
 options = HandLandmarkerOptions(
     base_options=BaseOptions(model_asset_path=model_path),
     running_mode=VisionRunningMode.VIDEO,
-    num_hands=1,
+    num_hands=2,
     min_hand_detection_confidence=0.7,
     min_hand_presence_confidence=0.5,
     min_tracking_confidence=0.7
@@ -82,29 +92,13 @@ def count_fingers(landmarks_list):
         return 0
     landmarks = landmarks_list[0]  # Chỉ xử lý 1 tay
 
-    tip_ids = [4, 8, 12, 16, 20]  # thumb, index, middle, ring, pinky
-    fingers = []
-
-
-    # Ngón cái: dùng x (phù hợp khi tay hướng phải/trái)
-    if landmarks[tip_ids[0]].x > landmarks[tip_ids[0] - 1].x:
-        fingers.append(1)
-    else:
-        fingers.append(0)
-
-    # 4 ngón còn lại: dùng y
-    for i in range(1, 5):
-        if landmarks[tip_ids[i]].y < landmarks[tip_ids[i] - 2].y:
-            fingers.append(1)
-        else:
-            fingers.append(0)
-
-    return sum(fingers)
+    return SingleClick.count_fingers(landmarks)
 
 
 def main():
     global prev_hand_x, prev_hand_y
     global prev_dx, prev_dy
+    global last_frame_left_click, last_frame_right_click
 
     cursor_x, cursor_y = pyautogui.position()
 
@@ -147,46 +141,73 @@ def main():
         finger_count = 0
 
         if result.hand_landmarks:
-            for hand_landmarks in result.hand_landmarks:
+            for i, hand_landmarks in enumerate(result.hand_landmarks):
                 draw_hand_landmarks(frame, hand_landmarks)
 
-                # Lấy tọa độ đầu ngón trỏ (landmark 8)
-                index_tip = hand_landmarks[8]
+                hand_label = result.handedness[i][0].category_name
+                #Tay phải điều khiển chuột (bị ngược do đang lật ngang gương)
+                if hand_label == "Left":
+                    # Lấy tọa độ đầu ngón trỏ (landmark 8)
+                    index_tip = hand_landmarks[8]
 
-                screen_w, screen_h = pyautogui.size()
+                    screen_w, screen_h = pyautogui.size()
 
-                # Frame đầu tiên: chỉ lưu vị trí tay
-                if prev_hand_x is None:
-                    prev_hand_x = index_tip.x
-                    prev_hand_y = index_tip.y
-                else:
-                    # Delta tay (tọa độ chuẩn hóa)
-                    dx = index_tip.x - prev_hand_x
-                    dy = index_tip.y - prev_hand_y
+                    # Frame đầu tiên: chỉ lưu vị trí tay
+                    if prev_hand_x is None:
+                        prev_hand_x = index_tip.x
+                        prev_hand_y = index_tip.y
+                    else:
+                        # Delta tay (tọa độ chuẩn hóa)
+                        dx = index_tip.x - prev_hand_x
+                        dy = index_tip.y - prev_hand_y
 
-                    # EMA làm mượt delta
-                    dx = smoothing_factor * dx + (1 - smoothing_factor) * prev_dx
-                    dy = smoothing_factor * dy + (1 - smoothing_factor) * prev_dy
-                    prev_dx, prev_dy = dx, dy
+                        # EMA làm mượt delta
+                        dx = smoothing_factor * dx + (1 - smoothing_factor) * prev_dx
+                        dy = smoothing_factor * dy + (1 - smoothing_factor) * prev_dy
+                        prev_dx, prev_dy = dx, dy
 
-                    # Khuếch đại delta → tăng độ nhạy
-                    cursor_x += dx * screen_w * gain
-                    cursor_y += dy * screen_h * gain
+                        # Khuếch đại delta → tăng độ nhạy
+                        cursor_x += dx * screen_w * gain
+                        cursor_y += dy * screen_h * gain
 
-                    # Giữ chuột trong màn hình
-                    cursor_x = max(0, min(screen_w, cursor_x))
-                    cursor_y = max(0, min(screen_h, cursor_y))
+                        # Giữ chuột trong màn hình
+                        cursor_x = max(0, min(screen_w, cursor_x))
+                        cursor_y = max(0, min(screen_h, cursor_y))
 
-                    # Di chuyển chuột
-                    pyautogui.moveTo(int(cursor_x), int(cursor_y), duration=0)
+                        # Di chuyển chuột
+                        pyautogui.moveTo(int(cursor_x), int(cursor_y), duration=0)
 
-                    # Cập nhật tay cũ
-                    prev_hand_x = index_tip.x
-                    prev_hand_y = index_tip.y
+                        # Cập nhật tay cũ
+                        prev_hand_x = index_tip.x
+                        prev_hand_y = index_tip.y
 
+                # Logic click ở tay trái (ngược do đang lật ngang)
+                elif hand_label == "Right":
                     # Đếm ngón & click nếu = 1
                     finger_count = count_fingers(result.hand_landmarks)
 
+                    # Logic Double Click
+                    # Cần kiểm tra xem frame trước có phải right click không, phải chuyển trạng thái từ False -> True 2 lần thì mới tính là double click
+                    if (SingleClick.left_click(hand_landmarks)):
+                        if (last_frame_left_click == False):
+                            last_frame_left_click = True
+                            print("Left Click")
+                            pyautogui.click(button = "left")
+                            # print (Euclidean.calculate_distance(hand_landmarks[4], hand_landmarks[8]))
+                            if (doubleClick.update(True, datetime.now())):
+                                print("Double Click")
+                                pyautogui.doubleClick()
+                    else:
+                        last_frame_left_click = False
+
+                    # Logic right click
+                    if (SingleClick.right_click(hand_landmarks)):
+                        if (last_frame_right_click == False):
+                            last_frame_right_click = True
+                            print("Right Click")
+                            pyautogui.click(button = "right")
+                    else:
+                        last_frame_right_click = False
 
         # Hiển thị số ngón + FPS
         cv2.putText(frame, f"Fingers: {finger_count}", (10, 70),
