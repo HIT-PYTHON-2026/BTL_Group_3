@@ -1,0 +1,16 @@
+class Drag:
+    def __init__(self):
+        self.last_click_time = None
+
+    def update(self, click_event, current_time):
+        if click_event:
+            if self.last_click_time is None:
+                self.last_click_time = current_time
+            else:
+                if (current_time - self.last_click_time).total_seconds() > 1:
+                    return True
+                else:
+                    return False
+        else:
+            self.last_click_time = None
+            return False

@@ -101,7 +101,6 @@ def count_fingers_new_api(hand_landmarks, handedness):
     tip_ids = [4, 8, 12, 16, 20]
     fingers = []
 
-    is_right = handedness[0].category_name == "Right"
     # hand_landmarks2 = Euclidean.normalize(hand_landmarks)
     # print("Khoảng cách: ",Euclidean.calculate_distance(hand_landmarks[4], hand_landmarks[8]))
 
@@ -175,6 +174,8 @@ def main():
     print("\nNhấn 'q' để thoát")
     print("Đang xử lý video...\n")
 
+
+
     frame_count = 0
     fps_start_time = cv2.getTickCount()
 
@@ -214,6 +215,7 @@ def main():
 
             # Hiển thị frame
             cv2.imshow("Hand Detection - DroidCam", processed_frame)
+
 
             # Thoát khi nhấn 'q'
             if cv2.waitKey(1) & 0xFF == ord('q'):

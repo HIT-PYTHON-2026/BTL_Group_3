@@ -39,15 +39,13 @@ def is_right_hand(hand_landmarks):
     return normal[2] < 0
 
 def count_fingers(hand_landmarks):
-    new_hand_landmarks = hand_landmarks.copy()
     tip_ids = [4, 8, 12, 16, 20]
     fingers = []
 
-    is_right = is_right_hand(hand_landmarks)
 
     #Kiểm tra khoảng cách từ gốc ngón út đến đầu ngón tay so với đến đầu ngón tay -1
-    if (Euclidean.calculate_distance_2D(new_hand_landmarks[17], new_hand_landmarks[4]) >=
-    Euclidean.calculate_distance_2D(new_hand_landmarks[17], new_hand_landmarks[3])):
+    if (Euclidean.calculate_distance(hand_landmarks[17], hand_landmarks[4]) >=
+    Euclidean.calculate_distance(hand_landmarks[17], hand_landmarks[3])):
         fingers.append(1)
     else:
         fingers.append(0)
@@ -55,8 +53,8 @@ def count_fingers(hand_landmarks):
     # Các ngón khác
     # Kiểm tra khoảng cách từ cổ tay đến đầu ngón tay so với đến đầu ngón tay -1
     for id in range(1, 5):
-        if (Euclidean.calculate_distance_2D(new_hand_landmarks[0], new_hand_landmarks[tip_ids[id]]) >=
-    Euclidean.calculate_distance_2D(new_hand_landmarks[0], new_hand_landmarks[tip_ids[id] - 1])):
+        if (Euclidean.calculate_distance(hand_landmarks[0], hand_landmarks[tip_ids[id]]) >=
+    Euclidean.calculate_distance(hand_landmarks[0], hand_landmarks[tip_ids[id] - 1])):
             fingers.append(1)
         else:
             fingers.append(0)
