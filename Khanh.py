@@ -1,14 +1,11 @@
 import cv2
 from dotenv import load_dotenv
 import os
-import Euclidean
 # import mediapipe as mp
 # from mediapipe.tasks import python
 # from mediapipe.tasks.python import vision
-import Euclidean
 from datetime import datetime
-from LogicClick.DoubleClick import DoubleClick
-from LogicClick import SingleClick
+from src.actions.DoubleClick import DoubleClick, SingleClick
 import pyautogui
 
 load_dotenv()
@@ -22,7 +19,7 @@ try:
     from mediapipe.tasks import python
     from mediapipe.tasks.python import vision
 
-    model_path = "hand_landmarker.task"
+    model_path = "model/hand_landmarker.task"
 
     base_options = python.BaseOptions(model_asset_path=model_path)
     options = vision.HandLandmarkerOptions(

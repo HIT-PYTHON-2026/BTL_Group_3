@@ -1,20 +1,18 @@
 import cv2
 import mediapipe as mp
 import pyautogui
-import numpy as np
 import time
 import os
 from dotenv import load_dotenv
-import Euclidean
 from datetime import datetime
-from LogicClick.DoubleClick import DoubleClick
-from LogicClick import SingleClick
-from LogicClick.Drag import Drag
+from src.actions.DoubleClick import DoubleClick
+from src.actions import SingleClick
+from src.actions import Drag
+from src.capture import Camera, Hand_initializer
+from src.movement import Smoothing, ScreenMapper
 
-from mediapipe.tasks import python
-from mediapipe.tasks.python import vision
-
-from LogicClick.Scroll import Scroll
+from src.actions.Scroll import Scroll
+from src.capture.Hand_initializer import HandInitializer
 
 # Khởi tạo object DoubleClick
 doubleClick = DoubleClick()
@@ -33,38 +31,10 @@ last_frame_right_click = False
 pyautogui.FAILSAFE = False
 pyautogui.PAUSE = 0.01  # Giảm độ trễ nhỏ
 
-#Vị trí tay trong frame trước
-prev_hand_x = prev_hand_y = None
-
-
-# Biến EMA smoothing
-smoothing_factor = 0.2
-prev_dx = prev_dy = 0.0
-
-#Biến độ nhạy
-gain = 4
-
 # Biến state mode
 mode = "move"
 
-# --- KHỞI TẠO HAND LANDMARKER (Tasks API) ---
-BaseOptions = python.BaseOptions
-HandLandmarker = vision.HandLandmarker
-HandLandmarkerOptions = vision.HandLandmarkerOptions
-VisionRunningMode = vision.RunningMode
-
-model_path = "hand_landmarker.task"  # Tự động tải về nếu chưa có (~30-50MB)
-
-options = HandLandmarkerOptions(
-    base_options=BaseOptions(model_asset_path=model_path),
-    running_mode=VisionRunningMode.VIDEO,
-    num_hands=2,
-    min_hand_detection_confidence=0.7,
-    min_hand_presence_confidence=0.5,
-    min_tracking_confidence=0.7
-)
-
-landmarker = HandLandmarker.create_from_options(options)
+landmarker = HandInitializer()
 
 # Danh sách kết nối landmarks tay (21 điểm) - chuẩn từ MediaPipe
 HAND_CONNECTIONS = [
@@ -107,48 +77,32 @@ def count_fingers(landmarks):
 
 
 def main():
-    global prev_hand_x, prev_hand_y
-    global prev_dx, prev_dy
     global last_frame_left_click, last_frame_right_click
     global mode
 
-    cursor_x, cursor_y = pyautogui.position()
+    load_dotenv()
+    camera = Camera(os.getenv("URL_SCREEN"))
 
     print("=" * 60)
-    print("HAND TRACKING MOUSE CONTROL - MediaPipe Tasks API (2026 compatible)")
-    print("Di chuyển chuột bằng ngón trỏ")
-    print("Giơ đúng 1 ngón tay để click trái")
+    print("HAND TRACKING MOUSE CONTROL")
     print("Nhấn 'q' để thoát")
     print("=" * 60)
 
-    load_dotenv()
-    droicam = os.getenv("URL_SCREEN")
-    if not droicam:
-        print("Lỗi: Chưa có URL_SCREEN")
-        exit()
-    cap = cv2.VideoCapture(droicam)
-    if not cap.isOpened():
+    if not camera.isOpened():
         print("Lỗi: Không mở được camera.")
         return
 
-    cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
-
+    screenMapper = ScreenMapper()
     prev_frame_time = time.time()
 
-    while cap.isOpened():
-        ret, frame = cap.read()
-        if not ret:
-            print("Không đọc được frame.")
+    while True:
+        frame = camera.read_frame()
+        if not frame is None:
+            break
+        if cv2.waitKey(1) & 0xFF == ord('q'):
             break
 
-        frame = cv2.flip(frame, 1)  # Lật ngang (gương)
-        rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-
-        mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb_frame)
-        timestamp_ms = int(time.time() * 1000)
-
-        result = landmarker.detect_for_video(mp_image, timestamp_ms)
+        result = landmarker.detect(frame)
 
         finger_count_left = 0
         finger_count_right = 0
@@ -180,39 +134,15 @@ def main():
                     if hand_label == "Left" :
                         if (finger_count_right < 5): continue
 
-                        # Lấy tọa độ đầu ngón trỏ (landmark 8)
-                        index_tip = hand_landmarks[8]
+                        # Làm mượt
+                        w, h = screenMapper.get_screen()
+                        smoothing = Smoothing(0.2, w, h)
 
-                        screen_w, screen_h = pyautogui.size()
+                        # Tọa độ chuột cần đi đến
+                        cursor_x, cursor_y = smoothing.smooth(hand_landmarks)
 
-                        # Frame đầu tiên: chỉ lưu vị trí tay
-                        if prev_hand_x is None:
-                            prev_hand_x = index_tip.x
-                            prev_hand_y = index_tip.y
-                        else:
-                            # Delta tay (tọa độ chuẩn hóa)
-                            dx = index_tip.x - prev_hand_x
-                            dy = index_tip.y - prev_hand_y
-
-                            # EMA làm mượt delta
-                            dx = smoothing_factor * dx + (1 - smoothing_factor) * prev_dx
-                            dy = smoothing_factor * dy + (1 - smoothing_factor) * prev_dy
-                            prev_dx, prev_dy = dx, dy
-
-                            # Khuếch đại delta → tăng độ nhạy
-                            cursor_x += dx * screen_w * gain
-                            cursor_y += dy * screen_h * gain
-
-                            # Giữ chuột trong màn hình
-                            cursor_x = max(0, min(screen_w, cursor_x))
-                            cursor_y = max(0, min(screen_h, cursor_y))
-
-                            # Di chuyển chuột
-                            pyautogui.moveTo(int(cursor_x), int(cursor_y), duration=0)
-
-                            # Cập nhật tay cũ
-                            prev_hand_x = index_tip.x
-                            prev_hand_y = index_tip.y
+                        # Di chuyển chuột
+                        pyautogui.moveTo(cursor_x, cursor_y)
 
                     # Logic click ở tay trái (ngược do đang lật ngang)
                     elif hand_label == "Right":
@@ -292,12 +222,8 @@ def main():
 
         cv2.imshow("Hand Mouse Control", frame)
 
-        if cv2.waitKey(1) & 0xFF == ord('q'):
-            break
-
     # Giải phóng
-    cap.release()
-    cv2.destroyAllWindows()
+    camera.release()
     landmarker.close()
     print("Chương trình đã dừng. Tài nguyên đã giải phóng.")
 

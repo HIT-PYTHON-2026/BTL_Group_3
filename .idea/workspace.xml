@@ -6,10 +6,16 @@
   <component name="ChangeListManager">
     <list default="true" id="acfc7da1-6ba9-4a61-a068-37b4bac9f696" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LogicClick/Drag.py" beforeDir="false" afterPath="$PROJECT_DIR$/LogicClick/Drag.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LogicClick/Scroll.py" beforeDir="false" afterPath="$PROJECT_DIR$/LogicClick/Scroll.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LogicClick/SingleClick.py" beforeDir="false" afterPath="$PROJECT_DIR$/LogicClick/SingleClick.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Euclidean.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Khanh.py" beforeDir="false" afterPath="$PROJECT_DIR$/Khanh.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LogicClick/DoubleClick.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/actions/DoubleClick.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LogicClick/Drag.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/actions/Drag.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LogicClick/Scroll.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/actions/Scroll.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LogicClick/SingleClick.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/actions/SingleClick.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LogicClick/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/hand_landmarker.task" beforeDir="false" afterPath="$PROJECT_DIR$/model/hand_landmarker.task" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/importData.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -53,6 +59,9 @@
 }</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\lam05\Downloads\HIT\BTL_Python_Private" />
+      <recent name="C:\Users\lam05\Downloads\HIT\BTL_Python_Private\src\model" />
+      <recent name="C:\Users\lam05\Downloads\HIT\BTL_Python_Private\src" />
       <recent name="C:\Users\lam05\Downloads\HIT\BTL_Python_Private\LogicClick" />
     </key>
   </component>
