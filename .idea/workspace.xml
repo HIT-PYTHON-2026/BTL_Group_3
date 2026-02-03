@@ -6,7 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="acfc7da1-6ba9-4a61-a068-37b4bac9f696" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Khanh.py" beforeDir="false" afterPath="$PROJECT_DIR$/Khanh.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LogicClick/Drag.py" beforeDir="false" afterPath="$PROJECT_DIR$/LogicClick/Drag.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LogicClick/Scroll.py" beforeDir="false" afterPath="$PROJECT_DIR$/LogicClick/Scroll.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/LogicClick/SingleClick.py" beforeDir="false" afterPath="$PROJECT_DIR$/LogicClick/SingleClick.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
     </list>

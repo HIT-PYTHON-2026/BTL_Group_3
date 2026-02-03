@@ -7,7 +7,7 @@ class Drag:
             if self.last_click_time is None:
                 self.last_click_time = current_time
             else:
-                if (current_time - self.last_click_time).total_seconds() > 1:
+                if (current_time - self.last_click_time).total_seconds() > 0.5:
                     return True
                 else:
                     return False

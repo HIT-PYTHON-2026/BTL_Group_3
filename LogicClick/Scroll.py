@@ -1,20 +1,23 @@
-import math
-
 class Scroll:
-    threshold = 0.015
     max_scroll = 300
     min_scroll = 30
 
-    def __init__(self):
-        self.y = None
+    def scroll(self, y):  # y từ 0 -> 1
+        line1 = 0.3
+        line2 = 0.7
 
-    def scroll(self, landmark):
-        if self.y is None:
-            self.y = landmark.y
+        # vùng giữa
+        if line1 <= y <= line2:
             return 0
-        else:
-            if abs(landmark.y - self.y) <= self.threshold:
-                self.y = landmark.y
-                return 0
-            else:
-                return
+
+        # vùng trên (scroll lên)
+        if y < line1:
+            ratio = (line1 - y) / line1
+            value = ratio * (self.max_scroll - self.min_scroll) + self.min_scroll
+            return value
+
+        # vùng dưới (scroll xuống)
+        if y > line2:
+            ratio = (y - line2) / (1 - line2)
+            value = ratio * (self.max_scroll - self.min_scroll) + self.min_scroll
+            return -value

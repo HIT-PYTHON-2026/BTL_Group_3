@@ -14,11 +14,16 @@ from LogicClick.Drag import Drag
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
+from LogicClick.Scroll import Scroll
+
 # Khởi tạo object DoubleClick
 doubleClick = DoubleClick()
 
 # Khởi tạo object Drag
 drag = Drag()
+
+# Khởi tạo object Scoll
+scroll = Scroll()
 
 #Khởi tạo biến click để tránh spam click
 last_frame_left_click = False
@@ -258,6 +263,18 @@ def main():
                 # Vẽ 2 đường ngang màu vàng
                 cv2.line(frame, (0, line1_y), (w, line1_y), (0, 255, 255), 2)
                 cv2.line(frame, (0, line2_y), (w, line2_y), (0, 255, 255), 2)
+
+                y_hand = 0
+                for i, hand_landmarks in enumerate(result.hand_landmarks):
+                    hand_label = result.handedness[i][0].category_name
+                    # Tay phải điều khiển chuột (bị ngược do đang lật ngang gương)
+                    if hand_label == "Left":
+                        #Đầu ngón cái
+                        y_hand = hand_landmarks[4].y
+
+                print (scroll.scroll(y_hand))
+
+
 
         print (mode)
 
