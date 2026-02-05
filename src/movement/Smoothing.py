@@ -22,7 +22,6 @@ class Smoothing:
         if self.prev_hand_x is None:
             self.prev_hand_x = index_tip.x
             self.prev_hand_y = index_tip.y
-            return cursor_x, cursor_y
         else:
             # Delta tay (tọa độ chuẩn hóa)
             dx = index_tip.x - self.prev_hand_x

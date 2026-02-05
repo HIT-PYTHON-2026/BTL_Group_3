@@ -1,12 +1,12 @@
 import cv2
 
 class Camera:
-    def __init__(self, camera_index=0):
+    def __init__(self, camera_index):
         self.camera = cv2.VideoCapture(camera_index)
         self.camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
         self.camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
 
-        if not camera_index:
+        if camera_index is None:
             print("Lỗi: Chưa có URL_SCREEN")
             exit()
 
@@ -16,7 +16,6 @@ class Camera:
             print("Không đọc được frame.")
             return None
         frame = cv2.flip(frame, 1)
-        frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         return frame
 
     def release(self):
