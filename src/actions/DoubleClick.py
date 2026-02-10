@@ -1,9 +1,13 @@
 import time
+from src.constant.Constant import Constant
 
 class DoubleClick:
     #Khởi tạo object ở đầu chương trình trước, chỉ khởi tạo 1 lần duy nhất cho toàn bộ chương trình
-    def __init__(self, threshold=0.3):
-        self.threshold = threshold
+    def __init__(self, threshold=None):
+        if threshold is None:
+            self.threshold = Constant.threshold_double_click
+        else:
+            self.threshold = threshold
         self.last_click_time = None
 
     # Cách dùng: nếu frame hiện tại là click và frame trước đó là không click thì mới gọi hàm, nếu không sẽ bị lỗi

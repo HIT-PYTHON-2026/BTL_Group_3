@@ -9,7 +9,7 @@ class State:
         self.mode = "click"
 
     def is_scroll_mode(self,result):
-        if (self.scroll.is_scroll(result)):
+        if self.scroll.is_scroll(result):
             return True
         return False
 

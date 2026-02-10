@@ -1,15 +1,17 @@
 import pyautogui
+from src.constant.Constant import Constant
 
 class Smoothing:
-    def __init__(self, alpha = 0.2, screen_width = 1200, screen_height = 800):
-        self.alpha = alpha
+    def __init__(self, alpha=None, screen_width=None, screen_height=None):
+        self.alpha = Constant.THRESHOLD_SMOOTH if alpha is None else alpha
+        self.screen_width = Constant.SCREEN_WIDTH if screen_width is None else screen_width
+        self.screen_height = Constant.SCREEN_HEIGHT if screen_height is None else screen_height
+
         self.prev_hand_x = None
         self.prev_hand_y = None
         self.prev_dx = 0.0
         self.prev_dy = 0.0
-        self.gain = 4
-        self.screen_w = screen_width
-        self.screen_h = screen_height
+        self.gain = Constant.GAIN
 
     def smooth(self, hand_landmarks):
         #Lấy vị trí con trỏ chuột trên màn hình
@@ -33,12 +35,12 @@ class Smoothing:
             self.prev_dx, self.prev_dy = dx, dy
 
             # Khuếch đại delta → tăng độ nhạy
-            cursor_x += dx * self.screen_w * self.gain
-            cursor_y += dy * self.screen_h * self.gain
+            cursor_x += dx * self.screen_width * self.gain
+            cursor_y += dy * self.screen_height * self.gain
 
             # Giữ chuột trong màn hình
-            cursor_x = max(0, min(self.screen_w, cursor_x))
-            cursor_y = max(0, min(self.screen_h, cursor_y))
+            cursor_x = max(0, min(self.screen_width, cursor_x))
+            cursor_y = max(0, min(self.screen_height, cursor_y))
 
             # Cập nhật tay cũ
             self.prev_hand_x = index_tip.x

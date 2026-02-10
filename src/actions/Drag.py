@@ -1,4 +1,5 @@
 import time
+from src.constant.Constant import Constant
 
 class Drag:
     def __init__(self):
@@ -11,7 +12,7 @@ class Drag:
                 self.last_click_time = current_time
                 return False
             else:
-                if (current_time - self.last_click_time) > 0.5:
+                if (current_time - self.last_click_time) > Constant.DRAG_TIME:
                     return True
                 else:
                     return False

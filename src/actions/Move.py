@@ -1,4 +1,3 @@
-from src.movement.Smoothing import Smoothing
 from src.actions import Finger_count
 
 class Move:

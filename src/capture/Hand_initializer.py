@@ -3,7 +3,7 @@ import mediapipe as mp
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 import cv2
-from src.constant import constant
+from src.constant.Constant import Constant
 
 class HandInitializer:
     def __init__(self):
@@ -18,9 +18,9 @@ class HandInitializer:
             base_options=BaseOptions(model_asset_path=model_path),
             running_mode=VisionRunningMode.VIDEO,
             num_hands=2,
-            min_hand_detection_confidence=0.7,
-            min_hand_presence_confidence=0.5,
-            min_tracking_confidence=0.7
+            min_hand_detection_confidence=Constant.min_hand_detection_confidence,
+            min_hand_presence_confidence=Constant.min_hand_presence_confidence,
+            min_tracking_confidence=Constant.min_tracking_confidence,
         )
 
         self.landmarker = HandLandmarker.create_from_options(options)
@@ -35,7 +35,7 @@ class HandInitializer:
         return result
 
     def draw_hand_landmarks(self, result, frame):
-        HAND_CONNECTIONS = constant.get_hand_connections()
+        HAND_CONNECTIONS = self.constant.get_hand_connections()
         if result.hand_landmarks:
             # Đếm ngón tay
             for i, hand_landmarks in enumerate(result.hand_landmarks):

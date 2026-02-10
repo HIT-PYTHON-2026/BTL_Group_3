@@ -1,7 +1,6 @@
 import cv2
 import pyautogui
 import os
-import time
 
 from dotenv import load_dotenv
 from src.actions.DoubleClick import DoubleClick
@@ -15,34 +14,22 @@ from src.actions.Show import Show
 from src.actions.SingleClick import SingleClick
 from src.state.State import State
 from src.actions.Move import Move
+from src.constant.Constant import Constant
 
-# Khởi tạo object DoubleClick
 doubleClick = DoubleClick()
-
 state = State()
-
-# Khởi tạo object Drag
 drag = Drag()
-
-# Khởi tạo object Scoll
 scroll = Scroll()
-
 screenMapper = ScreenMapper()
-
-# Làm mượt
 w, h = screenMapper.get_screen()
-smoothing = Smoothing(0.2, w, h)
-
+smoothing = Smoothing(Constant.THRESHOLD_SMOOTH, Constant.SCREEN_WIDTH, Constant.SCREEN_HEIGHT)
 move = Move(smoothing)
-
-# SingleClick
 singleClick = SingleClick()
+show = Show()
 
 # Tắt failsafe pyautogui (cẩn thận, chỉ dùng trong test)
 pyautogui.FAILSAFE = False
 pyautogui.PAUSE = 0.01  # Giảm độ trễ nhỏ
-
-show = Show()
 
 landmarker = HandInitializer()
 
@@ -74,16 +61,16 @@ def main():
         last_mode = mode
         mode = state.get_mode(result)
         # print (mode)
-        if  (mode != "drag" and last_mode == "drag"):
+        if  mode != "drag" and last_mode == "drag":
             pyautogui.mouseUp()
 
-        if (mode == "click"):
+        if mode == "click":
             # Click
-            if (singleClick.right_click(result)):
+            if singleClick.right_click(result):
                 pyautogui.click(button="right")
-            elif (singleClick.left_click(result)):
+            elif singleClick.left_click(result):
                 # Kiểm tra có double click trước hay không
-                if (doubleClick.update(True)):
+                if doubleClick.update(True):
                     pyautogui.doubleClick()
                     print ("Double Click")
                 else:
@@ -91,16 +78,16 @@ def main():
                     print ("Left Click")
             # Move
             cursor_x, cursor_y = move.get_move_to(result)
-            if (cursor_x != None and cursor_y != None):
+            if (cursor_x is not None) and (cursor_y is not None):
                 pyautogui.moveTo(cursor_x, cursor_y)
 
-        elif (mode == "drag"):
-            if (last_mode != "drag"):
+        elif mode == "drag":
+            if last_mode != "drag":
                 pyautogui.mouseDown()
             else:
                 # Move
                 cursor_x, cursor_y = move.get_move_to(result)
-                if (cursor_x != None and cursor_y != None):
+                if (cursor_x is not None) and (cursor_y is not None):
                     pyautogui.moveTo(cursor_x, cursor_y)
         else:
             value = scroll.scroll(result)

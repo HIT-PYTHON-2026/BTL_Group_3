@@ -1,8 +1,9 @@
 from src.actions import Finger_count
+from src.constant.Constant import Constant
 
 class Scroll:
-    max_scroll = 300
-    min_scroll = 30
+    max_scroll = Constant.MAX_SCROLL
+    min_scroll = Constant.MIN_SCROLL
 
     def is_scroll(self, result):
         count_left_finger = Finger_count.count_finger_left(result)
