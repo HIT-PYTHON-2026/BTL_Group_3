@@ -2,6 +2,7 @@ import cv2
 
 class Camera:
     def __init__(self, camera_index):
+        camera_index =  0
         self.camera = cv2.VideoCapture(camera_index)
         self.camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
         self.camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
