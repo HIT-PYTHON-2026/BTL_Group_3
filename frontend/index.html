@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gesture Camera Demo</title>
+</head>
+<body>
+    <h1>Gesture Camera Demo</h1>
+
+    <button onclick="start()">Start Camera</button>
+    <button onclick="stop()">Stop Camera</button>
+
+    <br><br>
+
+    <img id="video" width="640" />
+
+    <script>
+        let socket;
+
+        function start() {
+            // Gọi API start
+            fetch("http://127.0.0.1:8000/api/start", {
+                method: "POST"
+            });
+
+            // Kết nối WebSocket
+            socket = new WebSocket("ws://127.0.0.1:8000/ws/gesture");
+
+            socket.onmessage = function(event) {
+                document.getElementById("video").src =
+                    "data:image/jpeg;base64," + event.data;
+            };
+        }
+
+        function stop() {
+            fetch("http://127.0.0.1:8000/api/stop", {
+                method: "POST"
+            });
+
+            if (socket) {
+                socket.close();
+            }
+        }
+    </script>
+</body>
+</html>

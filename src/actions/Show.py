@@ -37,3 +37,6 @@ class Show:
 
     def show(self):
         cv2.imshow("Hand Mouse Control", self.frame)
+    
+    def get_frame(self):
+        return self.frame
