@@ -50,7 +50,6 @@ hand_gesture_mouse/
 │       └── constant.py
 │
 ├── README.md                  
-├── requirements.txt           
-├── .gitignore                 
-└── venv/                      
+├── requirements.txt                      
+└── .gitignore                  
 ```
