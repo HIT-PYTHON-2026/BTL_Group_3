@@ -1,5 +1,5 @@
 import time
-from src.constant.Constant import Constant
+from src.config.Constant import Constant
 
 class Drag:
     def __init__(self):

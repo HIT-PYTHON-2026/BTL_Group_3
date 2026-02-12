@@ -14,7 +14,7 @@ from src.actions.Show import Show
 from src.actions.SingleClick import SingleClick
 from src.state.State import State
 from src.actions.Move import Move
-from src.constant.Constant import Constant
+from src.config.Constant import Constant
 
 doubleClick = DoubleClick()
 state = State()

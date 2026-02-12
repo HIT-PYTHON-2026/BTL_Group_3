@@ -1,5 +1,5 @@
 from src.actions import Finger_count
-from src.constant.Constant import Constant
+from src.config.Constant import Constant
 
 class Scroll:
     max_scroll = Constant.MAX_SCROLL

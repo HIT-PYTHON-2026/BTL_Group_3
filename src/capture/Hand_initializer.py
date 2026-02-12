@@ -3,7 +3,7 @@ import mediapipe as mp
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 import cv2
-from src.constant.Constant import Constant
+from src.config.Constant import Constant
 
 class HandInitializer:
     def __init__(self):

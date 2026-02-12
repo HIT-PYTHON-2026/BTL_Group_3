@@ -1,5 +1,5 @@
 import pyautogui
-from src.constant.Constant import Constant
+from src.config.Constant import Constant
 
 class Smoothing:
     def __init__(self, alpha=None, screen_width=None, screen_height=None):

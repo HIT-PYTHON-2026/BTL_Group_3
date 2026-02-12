@@ -1,5 +1,5 @@
 from src.actions import Distance_calc
-from src.constant.Constant import Constant
+from src.config.Constant import Constant
 
 class SingleClick:
     def __init__(self):

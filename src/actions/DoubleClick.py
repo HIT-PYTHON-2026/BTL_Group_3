@@ -1,5 +1,5 @@
 import time
-from src.constant.Constant import Constant
+from src.config.Constant import Constant
 
 class DoubleClick:
     #Khởi tạo object ở đầu chương trình trước, chỉ khởi tạo 1 lần duy nhất cho toàn bộ chương trình
