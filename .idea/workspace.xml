@@ -39,6 +39,8 @@
     "Python.LogicClick.executor": "Run",
     "Python.SingleClick.executor": "Run",
     "Python.State.executor": "Run",
+    "Python.app.executor": "Run",
+    "Python.engine.executor": "Run",
     "Python.main.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
