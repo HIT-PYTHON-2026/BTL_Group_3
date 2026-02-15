@@ -18,7 +18,7 @@ class SingleClick:
                             print("Right Click")
                             return True
                     else:
-                        self.last_frame_right_click = False
+                        self.last_frame_right_click = False # mở tay ra thì reset trạng thái
         return False
 
     def left_click(self, result):

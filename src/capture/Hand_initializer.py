@@ -41,6 +41,10 @@ class HandInitializer:
     def draw_hand_landmarks(self, result, frame):
         HAND_CONNECTIONS = Constant.HAND_CONNECTIONS
         if result.hand_landmarks:
+        # result.hand_landmarks là ds các bàn tay
+        # mỗi bàn tay gồm 21 landmarrk
+        # mỗi landmark có tọa độ (x,y,z)
+        
             # Đếm ngón tay
             for i, hand_landmarks in enumerate(result.hand_landmarks):
                 if not hand_landmarks:
