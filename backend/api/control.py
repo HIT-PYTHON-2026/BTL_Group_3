@@ -3,7 +3,7 @@ from backend.state import engine
 
 router = APIRouter(prefix="/api")
 
-@router.post("/start")
+@router.post("/start")  #/api/start
 def start():
     engine.start()
     return {"status": "started"}

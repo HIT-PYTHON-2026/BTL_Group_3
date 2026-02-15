@@ -12,12 +12,12 @@ class SingleClick:
                 # Bị ngược do đang lật ngang gương
                 if hand_label == "Right":
                     if (Distance_calc.calculate_distance(hand_landmarks[4], hand_landmarks[5]) <= 0.03):
-                        if (self.last_frame_right_click == False):
+                        if (self.last_frame_right_click == False): # chống spam
                             self.last_frame_right_click = True
                             print("Right Click")
                             return True
                     else:
-                        self.last_frame_right_click = False
+                        self.last_frame_right_click = False # mở tay ra thì reset trạng thái
         return False
 
     def left_click(self, result):

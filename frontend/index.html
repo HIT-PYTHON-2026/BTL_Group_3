@@ -1,45 +1,103 @@
 <!DOCTYPE html>
-<html>
+<html lang="vi">
+
 <head>
-    <title>Gesture Camera Demo</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hand Gesture Control</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <h1>Gesture Camera Demo</h1>
+    <header>
+        <h1 class="title"><i class="fa-solid fa-hand-sparkles"></i>HAND GESTURE FOR CURSOR CONTROL<i class="fa-solid fa-hand-sparkles"></i></h1>
+        <button class="settings-btn" id="settings-toggle">⚙️</button>
+        <!-- BẢNG CÀI ĐẶT -->
+        <div class="settings-panel" id="settings-panel">
+            <h3>Cài đặt</h3>
+            <div class="slider-container">
+                <label>Độ nhạy</label>
+                <input type="range" min="0" max="5" step="0.1" value="2.5">
+            </div>
+            <div class="slider-container">
+                <label>Làm mượt</label>
+                <input type="range" min="0" max="1" step="0.05" value="0.4">
+            </div>
+            <div class="slider-container">
+                <label>Ngưỡng chạm</label>
+                <input type="range" min="0" max="1" step="0.05" value="0.2">
+            </div>
+            <div class="slider-container">
+                <label>Ngưỡng click</label>
+                <input type="range" min="0" max="1" step="0.05" value="0.35">
+            </div>
+            <div class="slider-container">
+                <label>Ngưỡng double click</label>
+                <input type="range" min="0" max="0.5" step="0.01" value="0.15">
+            </div>
+            <div class="slider-container">
+                <label>Độ lớn con chuột</label>
+                <input type="range" min="0.5" max="2" step="0.1" value="1.0">
+            </div>
+            <select>
+                <option>Webcam mặc định</option>
+                <option>Camera ngoài</option>
+            </select>
+        </div>
+    </header>
+    <div class="container">
+        <!-- LEFT COLUMN -->
+        <div class="left-col">
+            <img id="video" src="" title="Live Hand Camera"></img>
+            <div class="guide-box">
+                <h3><i class="fa-solid fa-circle-info"></i> HƯỚNG DẪN CỬ CHỈ</h3>
+                <p><strong>Tay phải:</strong> Di chuyển chuột theo lòng bàn tay.</p>
+                <p><strong>Tay trái:</strong></p>
+                <ul>
+                    <li>Chuột trái: Đầu ngón cái chạm đầu ngón trỏ.</li>
+                    <li>Chuột phải: Đầu ngón cái chạm gốc ngón trỏ.</li>
+                    <li>Double click: Chạm ngón 2 lần nhanh.</li>
+                </ul>
+            </div>
 
-    <button onclick="start()">Start Camera</button>
-    <button onclick="stop()">Stop Camera</button>
+            <div class="test-section">
+                <h3>Thử nghiệm:</h3>
+                <div class="click-me-wrapper">
+                    <button class="btn" id="clickBtn">
+                        <span id="btnText">Click me!</span>
+                    </button>
+                </div>
+                <ul>
+                    <li>Left Click: màu hồng</li>
+                    <li>Right Click: màu vàng</li>
+                    <li>Double Click: màu xanh lá cây</li>
+                </ul>
+            </div>
+        </div>
 
-    <br><br>
+        <!-- RIGHT COLUMN -->
+        <div class="right-col">
+            <div class="status-box">
+                <h3>TRẠNG THÁI</h3>
+                <p class="green-dot"><strong>Đang hoạt động</strong></p>
+                <p>• Đã nhận diện Tay phải</p>
+            </div>
 
-    <img id="video" width="640" />
+            <h3>BẢNG ĐIỀU KHIỂN</h3>
+            <div class="control-row">
+                <button class="btn" id="start-btn" onclick="start()">Start</button>
+                <button class="btn" id="stop-btn" onclick="stop()">Stop</button>
+                <button class="speaker-btn">🔊</button>
+            </div>
+        </div>
 
-    <script>
-        let socket;
+    </div>
+    <footer>
+        Sản phẩm vĩ đại vũ trụ thế giới của nhóm 3
+    </footer>
 
-        function start() {
-            // Gọi API start
-            fetch("http://127.0.0.1:8000/api/start", {
-                method: "POST"
-            });
-
-            // Kết nối WebSocket
-            socket = new WebSocket("ws://127.0.0.1:8000/ws/gesture");
-
-            socket.onmessage = function(event) {
-                document.getElementById("video").src =
-                    "data:image/jpeg;base64," + event.data;
-            };
-        }
-
-        function stop() {
-            fetch("http://127.0.0.1:8000/api/stop", {
-                method: "POST"
-            });
-
-            if (socket) {
-                socket.close();
-            }
-        }
-    </script>
+    <script src="index.js"></script>
 </body>
+
 </html>

@@ -58,14 +58,24 @@ class GestureEngine:
         # Khởi tạo camera mới
         self.camera = Camera(os.getenv("URL_SCREEN"))
 
+        # cờ chạy
         self.running = True
         self.thread = threading.Thread(target=self._loop, daemon=True)
         self.thread.start()
 
+
+        print("=== THREAD COUNT ===")
+        print("Active thread count:", threading.active_count())
+
+        print("=== THREAD LIST ===")
+        for t in threading.enumerate():
+            print("Thread name:", t.name)
+
+
     def stop(self):
         self.running = False
         if self.thread:
-            self.thread.join()
+            self.thread.join()  #Đợi cho thread đó chạy xong rồi mới đi tiếp
 
         # Cleanup camera & các object liên quan
         if self.camera:
