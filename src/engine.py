@@ -14,6 +14,7 @@ from src.actions.Show import Show
 from src.actions.SingleClick import SingleClick
 from src.state.State import State
 from src.actions.Move import Move
+from src.config.Constant import Constant
 
 
 class GestureEngine:
@@ -26,7 +27,7 @@ class GestureEngine:
         self.scroll = Scroll()
         self.screenMapper = ScreenMapper()
         w, h = self.screenMapper.get_screen()
-        self.smoothing = Smoothing(0.2, w, h)
+        self.smoothing = Smoothing(Constant.THRESHOLD_SMOOTH, w, h)
         self.move = Move(self.smoothing)
         self.singleClick = SingleClick()
         self.state = State()
@@ -75,7 +76,7 @@ class GestureEngine:
     def stop(self):
         self.running = False
         if self.thread:
-            self.thread.join()  #Đợi cho thread đó chạy xong rồi mới đi tiếp
+            self.thread.join()  # Đợi cho thread đó chạy xong rồi mới đi tiếp
 
         # Cleanup camera & các object liên quan
         if self.camera:

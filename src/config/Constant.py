@@ -11,16 +11,17 @@ class Constant:
     min_hand_presence_confidence = 0.5
     min_tracking_confidence = 0.7
 
-    threshold_double_click = 0.3
     DRAG_TIME = 0.5
 
     MAX_SCROLL = 300
     MIN_SCROLL = 30
 
-    THRESHOLD_LEFT_CLICK = 0.05
-    THRESHOLD_RIGHT_CLICK = 0.03
+    threshold_double_click = 0.3        # Ngưỡng double click
+    THRESHOLD_LEFT_CLICK = 0.05         #Ngưỡng chuột trái (0->1)
+    THRESHOLD_RIGHT_CLICK = 0.03        # Ngưỡng chuột phải (0->1)
 
-    THRESHOLD_SMOOTH = 0.2
-    GAIN = 4
+    THRESHOLD_SMOOTH = 0.2  #Làm mượt
+    GAIN = 4    # độ nhạy
     SCREEN_WIDTH = 1200
     SCREEN_HEIGHT = 800
+    # Độ lớn con chuột (chưa có)
