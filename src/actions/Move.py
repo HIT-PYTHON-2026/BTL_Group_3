@@ -12,6 +12,6 @@ class Move:
             hand_label = result.handedness[i][0].category_name
             # Tay phải điều khiển chuột (bị ngược do đang lật ngang gương)
             if hand_label == "Left":
-                if (finger_count_right < 5): break
+                if (finger_count_right < 1): break
                 cursor_x, cursor_y = self.smoothing.smooth(hand_landmarks)
         return cursor_x, cursor_y
