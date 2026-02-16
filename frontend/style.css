@@ -12,6 +12,13 @@ header {
     position: relative;
     padding: 20px;
 }
+
+.flex {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
 .container {
     display: flex;
     gap: 2rem;
@@ -198,4 +205,123 @@ footer {
     flex-direction: column;
     align-items: center;
     font-size: 25px;
+}
+
+/* Wrapper cho range + value bubble */
+.range-wrapper {
+    position: relative;
+    flex: 1;
+    margin: 0 0.5rem;          /* khoảng cách với số 0 và max */
+}
+
+.range-wrapper.full {
+    margin: 0 1rem;            /* cho slider không có số hai bên */
+}
+
+/* Ô nhỏ hiển thị giá trị */
+.range-value {
+    position: absolute;
+    top: -36px;                /* cách lên trên thanh trượt */
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 36px;
+    padding: 5px 8px;
+    background: #21262d;
+    color: #58a6ff;
+    border: 1px solid #388bfd;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+    z-index: 5;
+}
+
+/* Hiện khi hover hoặc đang kéo */
+input[type="range"]:hover + .range-value,
+input[type="range"]:active + .range-value,
+.range-value.visible {
+    opacity: 1;
+}
+
+/* Tùy chỉnh nhẹ thumb nếu muốn (không bắt buộc, giữ mặc định nếu bỏ phần này) */
+input[type="range"]::-webkit-slider-thumb {
+    /* Nếu muốn thumb to hơn một chút cho dễ nhìn bubble */
+    /* width: 18px; */
+    /* height: 18px; */
+    /* background: #58a6ff; */
+    /* border: 2px solid #0d1117; */
+    /* box-shadow: 0 0 8px rgba(88,166,255,0.6); */
+}
+
+/* Mobile: đảm bảo bubble không bị cắt */
+@media (max-width: 768px) {
+    .range-value {
+        top: -42px;
+        font-size: 0.85rem;
+        padding: 4px 7px;
+    }
+}
+
+/* Wrapper chung cho range + bubble */
+.range-with-bubble {
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.range-wrapper {
+    position: relative;
+    flex: 1;
+}
+
+.range-wrapper.no-flex {
+    margin: 0 1rem; /* khoảng cách hai bên cho slider không có số 0/max */
+}
+
+/* Bubble hiển thị giá trị */
+.range-bubble {
+    position: absolute;
+    top: -38px;                /* cách trên thanh trượt */
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 40px;
+    padding: 5px 8px;
+    background: #21262d;
+    color: #58a6ff;
+    border: 1px solid #388bfd;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+    z-index: 10;
+}
+
+input[type="range"]:hover + .range-bubble,
+input[type="range"]:active + .range-bubble,
+.range-bubble.visible {
+    opacity: 1;
+}
+
+/* Mobile điều chỉnh */
+@media (max-width: 768px) {
+    .range-bubble {
+        top: -44px;
+        font-size: 0.85rem;
+        padding: 4px 7px;
+    }
+}
+
+/* Giữ nguyên accent-color và thumb mặc định */
+input[type=range] {
+    width: 100%;
+    accent-color: #58a6ff;
+    cursor: pointer;
 }

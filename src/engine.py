@@ -21,15 +21,23 @@ class GestureEngine:
     def __init__(self):
         load_dotenv()
 
-        # Khởi tạo các object
-        self.doubleClick = DoubleClick()
+        # Các giá trị mặc định (có thể bị override bởi /settings)
+        self.sensitivity = 4.0
+        self.smoothing_factor = 0.2
+        self.touch_threshold = 0.2
+        self.click_threshold = 0.35
+        self.double_click_threshold = 0.15
+        self.cursor_scale = 1.0
+
+        # Khởi tạo các object (sẽ truyền tham số động vào)
+        self.doubleClick = DoubleClick(threshold=self.double_click_threshold)
         self.drag = Drag()
         self.scroll = Scroll()
         self.screenMapper = ScreenMapper()
         w, h = self.screenMapper.get_screen()
-        self.smoothing = Smoothing(Constant.THRESHOLD_SMOOTH, w, h)
+        self.smoothing = Smoothing(self.smoothing_factor, w, h)
         self.move = Move(self.smoothing)
-        self.singleClick = SingleClick()
+        self.singleClick = SingleClick(touch_threshold=self.touch_threshold)
         self.state = State()
         self.show = Show()
         self.landmarker = HandInitializer()
@@ -157,3 +165,12 @@ class GestureEngine:
         if self.landmarker:
             self.landmarker.close()
             self.landmarker = None
+
+    def update_settings(self, settings):
+        self.sensitivity = settings.sensitivity
+        self.smoothing_factor = settings.smoothing
+        self.touch_threshold = settings.touch_threshold
+
+        # Áp dụng ngay vào các object con
+        self.smoothing.update_params(alpha=self.smoothing_factor, gain=self.sensitivity)
+        self.singleClick.update_params(touch_threshold=self.touch_threshold)
