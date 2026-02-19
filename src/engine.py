@@ -141,9 +141,11 @@ class GestureEngine:
                     cursor = self.move.get_move_to(result)
                     if cursor:
                         pyautogui.moveTo(cursor[0], cursor[1])
-            else:
+            elif self.mode == "scroll":
                 value = self.scroll.scroll(result)
                 pyautogui.scroll(value)
+            else:
+                pass
 
             # Vẽ overlay trên frame
             self.show.draw_finger_count(result)

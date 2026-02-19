@@ -89,16 +89,18 @@ def main():
                 cursor_x, cursor_y = move.get_move_to(result)
                 if (cursor_x is not None) and (cursor_y is not None):
                     pyautogui.moveTo(cursor_x, cursor_y)
-        else:
+        elif mode == "scroll":
             value = scroll.scroll(result)
             # Vẽ vùng scroll
             show.draw_scroll_size()
             pyautogui.scroll(value)
-
+        else:
+            pass
+        print (mode)
         # Hiển thị số ngón + FPS
         show.draw_finger_count(result)  # Vẽ số ngón tay lên frame vừa đưa vào
         show.draw_fps()                 # Vẽ số FPS lên frame vừa đưa vào
-        show.show()                     # Hiển thị frame đó lên màn hìnhq
+        show.show()                     # Hiển thị frame đó lên màn hình
         if cv2.waitKey(1) & 0xFF == ord('q'):
             break
 

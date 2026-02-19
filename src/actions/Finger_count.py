@@ -42,3 +42,21 @@ def count_finger_left(result):
             if hand_label == "Right":
                 finger_count = count_fingers(hand_landmarks)
     return finger_count
+
+# Ngược do lật gương
+def is_right_hand(result):
+    if result.handedness:
+        for hand in result.handedness:
+            label = hand[0].category_name  # "Left" hoặc "Right"
+            if label == "Left":  # do lật gương
+                return True
+    return False
+
+
+def is_left_hand(result):
+    if result.handedness:
+        for hand in result.handedness:
+            label = hand[0].category_name
+            if label == "Right":  # do lật gương
+                return True
+    return False
