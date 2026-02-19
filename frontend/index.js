@@ -10,11 +10,31 @@ function start() {
     socket = new WebSocket("ws://127.0.0.1:8000/ws/gesture");
 
     socket.onmessage = function (event) {
-        document.getElementById("video").src =
-            "data:image/jpeg;base64," + event.data;
-    };
-}
+        const data = JSON.parse(event.data);
 
+        // Video
+        document.getElementById("video").src =
+            "data:image/jpeg;base64," + data.frame;
+
+        const rightHand = document.getElementById("right-hand-status");
+        const leftHand = document.getElementById("left-hand-status");
+
+        // Tay phải
+        if (data.right_hand && data.right_hand !== "") {
+            rightHand.innerText = "• Tay phải: " + data.right_hand;
+        } else {
+            rightHand.innerText = "• Tay phải: ";
+        }
+
+        // Tay trái
+        if (data.left_hand && data.left_hand !== "") {
+            leftHand.innerText = "• Tay trái: " + data.left_hand;
+        } else {
+            leftHand.innerText = "• Tay trái: ";
+        }
+    };
+
+}
 function stop() {
     fetch("http://127.0.0.1:8000/api/stop", {
         method: "POST"
@@ -31,7 +51,7 @@ const toggleBtn = document.getElementById('settings-toggle');
 const panel = document.getElementById('settings-panel');
 
 toggleBtn.addEventListener('click', () => {
-    if(panel.style.display === 'none' || panel.style.display === '') {
+    if (panel.style.display === 'none' || panel.style.display === '') {
         panel.style.display = 'block';
     } else {
         panel.style.display = 'none';
@@ -92,9 +112,3 @@ btn.addEventListener("contextmenu", function (e) {
 
     resetAfter();
 });
-
-
-
-
-
-

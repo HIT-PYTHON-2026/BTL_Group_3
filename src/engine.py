@@ -43,6 +43,12 @@ class GestureEngine:
         pyautogui.FAILSAFE = False
         pyautogui.PAUSE = 0.01
 
+        self.current_status = {
+            "right_hand": "",
+            "left_hand": ""
+        }
+
+
     def start(self):
         if self.running:
             return
@@ -57,7 +63,7 @@ class GestureEngine:
         self.landmarker = HandInitializer()
 
         # Khởi tạo camera mới
-        self.camera = Camera(os.getenv("URL_SCREEN"))
+        self.camera = Camera(0)
 
         # cờ chạy
         self.running = True
@@ -106,36 +112,63 @@ class GestureEngine:
             result = self.landmarker.detect(frame)
             self.landmarker.draw_hand_landmarks(result, frame)
 
+            self.current_status["right_hand"] = ""
+            self.current_status["left_hand"] = ""
+
+            right_hand_detected = False
+            left_hand_detected = False
+
+            if result and result.handedness:
+                for i, handedness in enumerate(result.handedness):
+                    label = handedness[0].category_name  # "Left" hoặc "Right"
+
+                    # Do camera lật gương
+                    if label == "Left":
+                        right_hand_detected = True
+                    elif label == "Right":
+                        left_hand_detected = True
+
+
+
             # Xử lý gesture & điều khiển chuột
             last_mode = self.mode
             self.mode = self.state.get_mode(result)
 
+
+
             if self.mode != "drag" and last_mode == "drag":
                 pyautogui.mouseUp()
 
-            if self.mode == "click":
+            if self.mode == "click" and left_hand_detected:
                 if self.singleClick.right_click(result):
                     pyautogui.click(button="right")
+                    self.current_status["left_hand"] = "Right Click"
+
                 elif self.singleClick.left_click(result):
                     if self.doubleClick.update(True):
                         pyautogui.doubleClick()
+                        self.current_status["left_hand"] = "Double Click"
                     else:
                         pyautogui.click(button="left")
+                        self.current_status["left_hand"] = "Left Click"
 
-                cursor = self.move.get_move_to(result)
-                if cursor:
-                    pyautogui.moveTo(cursor[0], cursor[1])
+                if right_hand_detected:
+                    cursor = self.move.get_move_to(result)
+                    if cursor:
+                        pyautogui.moveTo(cursor[0], cursor[1])
+                        self.current_status["right_hand"] = "Move"
 
-            elif self.mode == "drag":
+            elif self.mode == "drag" and left_hand_detected:
                 if last_mode != "drag":
                     pyautogui.mouseDown()
                 else:
                     cursor = self.move.get_move_to(result)
                     if cursor:
                         pyautogui.moveTo(cursor[0], cursor[1])
-            elif self.mode == "scroll":
+            elif self.mode == "scroll" and left_hand_detected:
                 value = self.scroll.scroll(result)
                 pyautogui.scroll(value)
+                self.current_status["left_hand"] = "Scroll"
             else:
                 pass
 
@@ -151,6 +184,10 @@ class GestureEngine:
 
     def get_frame(self):
         return self.current_frame
+    
+    def get_status(self):
+        return self.current_status
+
 
     def _cleanup(self):
         if self.camera:
