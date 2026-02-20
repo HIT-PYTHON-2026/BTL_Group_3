@@ -30,8 +30,6 @@ class State:
         return False
 
 
-
-
     def get_mode(self,result):
         if self.is_scroll_mode(result):
             self.mode = "scroll"

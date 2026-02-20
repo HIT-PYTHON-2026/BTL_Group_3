@@ -5,16 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="acfc7da1-6ba9-4a61-a068-37b4bac9f696" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/backend/model/schemas.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/api/control.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/api/control.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/index.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/style.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/actions/Move.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/actions/Move.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/guide.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/actions/DoubleClick.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/actions/DoubleClick.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/actions/SingleClick.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/actions/SingleClick.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/capture/Camera.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/capture/Camera.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/config/Constant.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/config/Constant.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/engine.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/engine.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/movement/Smoothing.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/movement/Smoothing.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/state/State.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/state/State.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,29 +39,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Python.BTL-PYTHON.executor": "Run",
-    "Python.Camera.executor": "Run",
-    "Python.Constant.executor": "Run",
-    "Python.Euclidean.executor": "Run",
-    "Python.Hand_initializer.executor": "Run",
-    "Python.Khanh.executor": "Run",
-    "Python.LogicClick.executor": "Run",
-    "Python.SingleClick.executor": "Run",
-    "Python.State.executor": "Run",
-    "Python.app.executor": "Debug",
-    "Python.engine.executor": "Run",
-    "Python.main.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "Merging develop",
-    "last_opened_file_path": "C:/Users/lam05/Downloads/HIT/BTL_Python_Private",
-    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.BTL-PYTHON.executor&quot;: &quot;Run&quot;,
+    &quot;Python.Camera.executor&quot;: &quot;Run&quot;,
+    &quot;Python.Constant.executor&quot;: &quot;Run&quot;,
+    &quot;Python.Euclidean.executor&quot;: &quot;Run&quot;,
+    &quot;Python.Hand_initializer.executor&quot;: &quot;Run&quot;,
+    &quot;Python.Khanh.executor&quot;: &quot;Run&quot;,
+    &quot;Python.LogicClick.executor&quot;: &quot;Run&quot;,
+    &quot;Python.SingleClick.executor&quot;: &quot;Run&quot;,
+    &quot;Python.State.executor&quot;: &quot;Run&quot;,
+    &quot;Python.app.executor&quot;: &quot;Debug&quot;,
+    &quot;Python.engine.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;develop&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/lam05/Downloads/HIT/BTL_Python_Private&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\lam05\Downloads\HIT\BTL_Python_Private" />

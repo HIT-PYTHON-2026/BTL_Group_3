@@ -24,20 +24,20 @@ class GestureEngine:
         # Các giá trị mặc định (có thể bị override bởi /settings)
         self.sensitivity = 4.0
         self.smoothing_factor = 0.2
-        self.touch_threshold = 0.2
+        self.touch_threshold = 0.05
         self.click_threshold = 0.35
         self.double_click_threshold = 0.15
         self.cursor_scale = 1.0
 
         # Khởi tạo các object (sẽ truyền tham số động vào)
-        self.doubleClick = DoubleClick(threshold=self.double_click_threshold)
+        self.doubleClick = DoubleClick()
+        self.singleClick = SingleClick()
         self.drag = Drag()
         self.scroll = Scroll()
         self.screenMapper = ScreenMapper()
         w, h = self.screenMapper.get_screen()
         self.smoothing = Smoothing(self.smoothing_factor, w, h)
         self.move = Move(self.smoothing)
-        self.singleClick = SingleClick(touch_threshold=self.touch_threshold)
         self.state = State()
         self.show = Show()
         self.landmarker = HandInitializer()
@@ -63,9 +63,11 @@ class GestureEngine:
         self.state = State()
         self.show = Show()
         self.landmarker = HandInitializer()
+        self.singleClick = SingleClick(touch_threshold=self.touch_threshold)
+        self.doubleClick = DoubleClick(threshold=self.double_click_threshold)
 
         # Khởi tạo camera mới
-        self.camera = Camera(os.getenv("URL_SCREEN"))
+        self.camera = Camera(os.getenv("URL_SCREEN", 0))
 
         # cờ chạy
         self.running = True
@@ -122,13 +124,18 @@ class GestureEngine:
                 pyautogui.mouseUp()
 
             if self.mode == "click":
-                if self.singleClick.right_click(result):
+                check = self.singleClick.right_click(result)
+                # print (check)
+                if check:
                     pyautogui.click(button="right")
+                    # print ("Right")
                 elif self.singleClick.left_click(result):
                     if self.doubleClick.update(True):
                         pyautogui.doubleClick()
+                        # print ("Double")
                     else:
                         pyautogui.click(button="left")
+                        # print ("Left")
 
                 cursor = self.move.get_move_to(result)
                 if cursor:
@@ -171,8 +178,8 @@ class GestureEngine:
     def update_settings(self, settings):
         self.sensitivity = settings.sensitivity
         self.smoothing_factor = settings.smoothing
-        self.touch_threshold = settings.touch_threshold
+        # self.touch_threshold = settings.touch_threshold
 
         # Áp dụng ngay vào các object con
         self.smoothing.update_params(alpha=self.smoothing_factor, gain=self.sensitivity)
-        self.singleClick.update_params(touch_threshold=self.touch_threshold)
+        # self.singleClick.update_params(touch_threshold=self.touch_threshold)
