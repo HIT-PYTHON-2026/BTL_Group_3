@@ -16,7 +16,7 @@ class Constant:
     MAX_SCROLL = 300
     MIN_SCROLL = 30
 
-    threshold_double_click = 0.3        # Ngưỡng double click
+    THRESHOLD_DOUBLE_CLICK = 0.3        # Ngưỡng double click
     THRESHOLD_LEFT_CLICK = 0.05         #Ngưỡng chuột trái (0->1)
     THRESHOLD_RIGHT_CLICK = 0.03        # Ngưỡng chuột phải (0->1)
 

@@ -35,7 +35,7 @@ landmarker = HandInitializer()
 
 def main():
     load_dotenv()
-    camera = Camera(os.getenv("URL_SCREEN"))
+    camera = Camera(os.getenv("URL_SCREEN", 0))
 
     print("=" * 60)
     print("HAND TRACKING MOUSE CONTROL")

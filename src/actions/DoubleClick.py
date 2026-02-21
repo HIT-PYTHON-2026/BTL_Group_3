@@ -5,7 +5,7 @@ class DoubleClick:
     #Khởi tạo object ở đầu chương trình trước, chỉ khởi tạo 1 lần duy nhất cho toàn bộ chương trình
     def __init__(self, threshold=None):
         if threshold is None:
-            self.threshold = Constant.threshold_double_click
+            self.threshold = Constant.THRESHOLD_DOUBLE_CLICK
         else:
             self.threshold = threshold
         self.last_click_time = None
