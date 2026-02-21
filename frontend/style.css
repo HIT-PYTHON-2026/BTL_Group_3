@@ -174,7 +174,7 @@ select {
 
 #video {
     width: 100%;
-    max-width: 640px;
+    max-width: 800px;
     aspect-ratio: 4 / 3;
     border: 3px solid #388bfd;
     border-radius: 20px;
@@ -324,4 +324,57 @@ input[type=range] {
     width: 100%;
     accent-color: #58a6ff;
     cursor: pointer;
+}
+
+/* Ảnh minh họa trong hướng dẫn cử chỉ */
+.guide-img {
+    width: 80%;
+    max-width: 200px;
+    border-radius: 12px;
+    border: 2px solid #30363d;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    margin: 1rem auto;
+    display: block;
+    transition: all 0.25s ease;
+}
+
+.guide-img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 20px rgba(88, 166, 255, 0.4);
+    border-color: #58a6ff;
+}
+
+/* Sắp xếp 2 cột cho Left/Right click */
+.gesture-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 1.2rem 0;
+}
+
+.gesture-col {
+    flex: 1;
+    min-width: 240px;
+    text-align: center;
+}
+
+.gesture-item {
+    margin-bottom: 1.8rem;
+}
+
+.gesture-item p {
+    margin-bottom: 0.6rem;
+    color: #c9d1d9;
+}
+
+/* Responsive mobile */
+@media (max-width: 768px) {
+    .guide-img {
+        max-width: 240px;
+    }
+    
+    .gesture-row {
+        flex-direction: column;
+        gap: 2rem;
+    }
 }
