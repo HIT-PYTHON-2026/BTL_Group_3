@@ -5,6 +5,7 @@ import pyautogui
 from dotenv import load_dotenv
 from src.actions.DoubleClick import DoubleClick
 from src.actions.Drag import Drag
+from src.actions.Snap import Snap
 from src.capture.Camera import Camera
 from src.movement.Smoothing import Smoothing
 from src.movement.ScreenMapper import ScreenMapper
@@ -41,6 +42,7 @@ class GestureEngine:
         self.state = State()
         self.show = Show()
         self.landmarker = HandInitializer()
+        self.snap = Snap()
 
         self.camera = None
         self.running = False
@@ -124,9 +126,13 @@ class GestureEngine:
                 pyautogui.mouseUp()
 
             if self.mode == "click":
-                check = self.singleClick.right_click(result)
-                # print (check)
-                if check:
+
+                # Snap
+                if self.snap.is_snap(result):
+                    img = pyautogui.screenshot()
+                    img.save("screenshot.png")
+                #Click
+                elif self.singleClick.right_click(result):
                     pyautogui.click(button="right")
                     # print ("Right")
                 elif self.singleClick.left_click(result):

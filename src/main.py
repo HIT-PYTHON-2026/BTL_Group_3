@@ -15,6 +15,7 @@ from src.actions.SingleClick import SingleClick
 from src.state.State import State
 from src.actions.Move import Move
 from src.config.Constant import Constant
+from src.actions.Snap import Snap
 
 doubleClick = DoubleClick()
 state = State()
@@ -26,6 +27,7 @@ smoothing = Smoothing(Constant.THRESHOLD_SMOOTH, w, h)
 move = Move(smoothing)
 singleClick = SingleClick()
 show = Show()
+snap = Snap()
 
 # Tắt failsafe pyautogui (cẩn thận, chỉ dùng trong test)
 pyautogui.FAILSAFE = False
@@ -65,17 +67,23 @@ def main():
             pyautogui.mouseUp()
 
         if mode == "click":
+            #Snap
+            if snap.is_snap(result):
+                img = pyautogui.screenshot()
+                img.save("screenshot.png")
+                print ("snap")
+                print("Save at:", os.getcwd())
             # Click
-            if singleClick.right_click(result):
+            elif singleClick.right_click(result):
                 pyautogui.click(button="right")
             elif singleClick.left_click(result):
                 # Kiểm tra có double click trước hay không
                 if doubleClick.update(True):
                     pyautogui.doubleClick()
-                    print ("Double Click")
+                    # print ("Double Click")
                 else:
                     pyautogui.click(button="left")
-                    print ("Left Click")
+                    # print ("Left Click")
             # Move
             cursor_x, cursor_y = move.get_move_to(result)
             if (cursor_x is not None) and (cursor_y is not None):
@@ -96,7 +104,7 @@ def main():
             pyautogui.scroll(value)
         else:
             pass
-        print (mode)
+        # print (mode)
         # Hiển thị số ngón + FPS
         show.draw_finger_count(result)  # Vẽ số ngón tay lên frame vừa đưa vào
         show.draw_fps()                 # Vẽ số FPS lên frame vừa đưa vào

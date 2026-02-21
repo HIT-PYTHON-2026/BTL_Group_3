@@ -4,6 +4,7 @@ Hướng dẫn chung
 Chế độ tay
 - Cuộn: Bỏ tay trái khỏi màn hình, tay phải gập 4 ngón tay, ngón tay cái của tay phải duỗi ra
 - Kéo và Thả: Giữ hành động chuột trái để kéo, và buông tay để thả
+- Snap: Trong màn hình chỉ có sự xuất hiện của tay trái mà không có tay phải. Ngón cái và ngón út tay trái duỗi ra
 - Click: Trong màn hình có sự xuất hiện của tay trái
 - Nghỉ: Không phải thuộc 1 trong 3 chế độ trên
 

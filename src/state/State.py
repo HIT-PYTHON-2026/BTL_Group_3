@@ -2,7 +2,6 @@ from src.actions.Scroll import Scroll
 from src.actions import SingleClick
 from src.actions.Drag import Drag
 from src.actions import Finger_count
-from src.actions import Distance_calc
 
 class State:
     def __init__(self):
