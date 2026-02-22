@@ -3,6 +3,7 @@ from backend.state import engine
 import base64
 import cv2
 import asyncio
+import json
 
 router = APIRouter()
 
@@ -16,6 +17,15 @@ async def websocket_endpoint(websocket: WebSocket):
         if frame is not None:
             _, buffer = cv2.imencode(".jpg", frame)
             jpg = base64.b64encode(buffer).decode("utf-8")
-            await websocket.send_text(jpg)
+
+            # Lấy trạng thái từ engine
+            hand_state = engine.get_hand_state()      # right / left / both / none
+            system_state = "active" if engine.running else "inactive"
+
+            await websocket.send_text(json.dumps({
+                "frame": jpg,
+                "hand_state": hand_state,
+                "system_state": system_state
+            }))
 
         await asyncio.sleep(0.03)

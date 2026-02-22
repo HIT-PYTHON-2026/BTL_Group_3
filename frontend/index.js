@@ -1,16 +1,30 @@
 let socket;
 
-function start() {
-    // Gửi settings trước khi start (để engine dùng giá trị mới nhất)
+async function start() {
+    console.log("START CALLED");
+    console.trace();   // 🔥 in ra stack call
+
     sendSettings();
 
-    fetch("http://127.0.0.1:8000/api/start", { method: "POST" });
+    await fetch("http://127.0.0.1:8000/api/start", { method: "POST" });
 
     socket = new WebSocket("ws://127.0.0.1:8000/ws/gesture");
 
     socket.onmessage = function (event) {
-        document.getElementById("video").src = "data:image/jpeg;base64," + event.data;
+        const data = JSON.parse(event.data);
+
+        document.getElementById("video").src =
+            "data:image/jpeg;base64," + data.frame;
+
+        document.getElementById("hand-status").innerText =
+            "• " + formatHandState(data.hand_state);
+
+        updateSystemStatus(data.system_state);
     };
+    socket.onclose = function () {
+    document.getElementById("hand-status").innerText =
+        "• Chưa nhận diện tay";
+};
 }
 
 function stop() {
@@ -44,32 +58,20 @@ function resetAfter(delay = 1500) {
     }, delay);
 }
 
-//btn.addEventListener("click", function () {
-//    if (isDoubleClick) return;
-//    clickTimeout = setTimeout(() => {
-//        btn.classList.remove("right-click", "double-click");
-//        btn.classList.add("left-click");
-//        text.innerText = "Left Click";
-//        resetAfter();
-//    }, 250);
-//});
-//
-//btn.addEventListener("dblclick", function () {
-//    isDoubleClick = true;
-//    clearTimeout(clickTimeout);
-//    btn.classList.remove("left-click", "right-click");
-//    btn.classList.add("double-click");
-//    text.innerText = "Double Click";
-//    resetAfter(2000);
-//});
-//
-//btn.addEventListener("contextmenu", function (e) {
-//    e.preventDefault();
-//    btn.classList.remove("left-click", "double-click");
-//    btn.classList.add("right-click");
-//    text.innerText = "Right Click";
-//    resetAfter();
-//});
+function formatHandState(state) {
+    switch (state) {
+        case "right":
+            return "Tay phải";
+        case "left":
+            return "Tay trái";
+        case "both":
+            return "Hai tay";
+        case "none":
+            return "Không phát hiện";
+        default:
+            return state;
+    }
+}
 
 // Xử lý slider + bubble + gửi settings
 document.addEventListener('DOMContentLoaded', () => {
@@ -173,13 +175,19 @@ function sendSettings() {
     });
 }
 
-//function resetAfter(delay = 1500) {
-//    setTimeout(() => {
-//        btn.classList.remove("left-click", "right-click", "double-click");
-//        text.innerText = "Click me";
-//        isDoubleClick = false;
-//    }, delay);
-//}
+function updateSystemStatus(state) {
+    const el = document.getElementById("system-status");
+
+    if (state === "active") {
+        el.innerHTML = "<strong>Đang hoạt động</strong>";
+        el.classList.remove("inactive");
+        el.classList.add("active");
+    } else {
+        el.innerHTML = "<strong>Chưa hoạt động</strong>";
+        el.classList.remove("active");
+        el.classList.add("inactive");
+    }
+}
 
 // CLICK TRÁI
 btn.addEventListener("click", function () {

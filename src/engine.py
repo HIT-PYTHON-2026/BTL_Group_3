@@ -47,6 +47,7 @@ class GestureEngine:
         self.thread = None
         self.current_frame = None
         self.mode = None
+        self.hand_state = "none"
 
         pyautogui.FAILSAFE = False
         pyautogui.PAUSE = 0.01
@@ -116,6 +117,20 @@ class GestureEngine:
             result = self.landmarker.detect(frame)
             self.landmarker.draw_hand_landmarks(result, frame)
 
+            # Lấy trạng thái số tay đã nhận diện
+            if not result or not result.hand_landmarks:
+                self.hand_state = "none"
+            elif len(result.hand_landmarks) == 2:
+                self.hand_state = "both"
+            else:
+                # chỉ 1 tay
+                label = result.handedness[0][0].category_name
+                # Do lật camera nên đảo lại
+                if label == "Left":
+                    self.hand_state = "right"
+                else:
+                    self.hand_state = "left"
+
             # Xử lý gesture & điều khiển chuột
             last_mode = self.mode
             self.mode = self.state.get_mode(result)
@@ -183,3 +198,7 @@ class GestureEngine:
         # Áp dụng ngay vào các object con
         self.smoothing.update_params(alpha=self.smoothing_factor, gain=self.sensitivity)
         # self.singleClick.update_params(touch_threshold=self.touch_threshold)
+
+    def get_hand_state(self):
+        # print (self.hand_state)
+        return self.hand_state
