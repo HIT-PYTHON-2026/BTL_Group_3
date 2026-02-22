@@ -1,0 +1,224 @@
+let socket;
+
+function start() {
+    // Gửi settings trước khi start (để engine dùng giá trị mới nhất)
+    sendSettings();
+
+    fetch("http://127.0.0.1:8000/api/start", { method: "POST" });
+
+    socket = new WebSocket("ws://127.0.0.1:8000/ws/gesture");
+
+    socket.onmessage = function (event) {
+        document.getElementById("video").src = "data:image/jpeg;base64," + event.data;
+    };
+}
+
+function stop() {
+    fetch("http://127.0.0.1:8000/api/stop", { method: "POST" });
+
+    if (socket) {
+        socket.close();
+    }
+}
+
+// Toggle bảng cài đặt
+const toggleBtn = document.getElementById('settings-toggle');
+const panel = document.getElementById('settings-panel');
+
+toggleBtn.addEventListener('click', () => {
+    panel.style.display = (panel.style.display === 'none' || panel.style.display === '') ? 'block' : 'none';
+});
+
+// Test button click (giữ nguyên)
+const btn = document.getElementById("clickBtn");
+const text = document.getElementById("btnText");
+
+let clickTimeout = null;
+let isDoubleClick = false;
+
+function resetAfter(delay = 1500) {
+    setTimeout(() => {
+        btn.classList.remove("left-click", "right-click", "double-click");
+        text.innerText = "Click me!";
+        isDoubleClick = false;
+    }, delay);
+}
+
+//btn.addEventListener("click", function () {
+//    if (isDoubleClick) return;
+//    clickTimeout = setTimeout(() => {
+//        btn.classList.remove("right-click", "double-click");
+//        btn.classList.add("left-click");
+//        text.innerText = "Left Click";
+//        resetAfter();
+//    }, 250);
+//});
+//
+//btn.addEventListener("dblclick", function () {
+//    isDoubleClick = true;
+//    clearTimeout(clickTimeout);
+//    btn.classList.remove("left-click", "right-click");
+//    btn.classList.add("double-click");
+//    text.innerText = "Double Click";
+//    resetAfter(2000);
+//});
+//
+//btn.addEventListener("contextmenu", function (e) {
+//    e.preventDefault();
+//    btn.classList.remove("left-click", "double-click");
+//    btn.classList.add("right-click");
+//    text.innerText = "Right Click";
+//    resetAfter();
+//});
+
+// Xử lý slider + bubble + gửi settings
+document.addEventListener('DOMContentLoaded', () => {
+    const rangeInputs = document.querySelectorAll('input[type="range"]');
+
+    let debounceTimer;
+
+    rangeInputs.forEach(input => {
+        const bubble = input.nextElementSibling; // <output class="range-bubble">
+
+        if (!bubble || !bubble.classList.contains('range-bubble')) return;
+
+        const updateBubble = () => {
+            const val = parseFloat(input.value);
+            bubble.textContent = Number.isInteger(val) ? val : val.toFixed(2);
+
+            const min = parseFloat(input.min);
+            const max = parseFloat(input.max);
+            const percent = ((val - min) / (max - min)) * 100;
+
+            // Điều chỉnh vị trí bubble (bù offset để nằm giữa thumb)
+            const offset = (percent * 0.15) - 8; // điều chỉnh nhẹ nếu lệch
+            bubble.style.left = `calc(${percent}% + ${offset}px)`;
+
+            bubble.classList.add('visible');
+        };
+
+        // Khi kéo slider → cập nhật bubble + lên lịch gửi settings
+        input.addEventListener('input', () => {
+            updateBubble();
+
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(sendSettings, 500); // debounce 500ms
+        });
+
+        // Hover → hiện bubble
+        input.addEventListener('pointerover', () => bubble.classList.add('visible'));
+
+        // Rời chuột → ẩn nếu không đang kéo
+        input.addEventListener('pointerout', () => {
+            if (!input.matches(':active')) {
+                bubble.classList.remove('visible');
+            }
+        });
+
+        // Khởi tạo ban đầu
+        updateBubble();
+    });
+
+    // Hàm gửi settings lên backend
+//    function sendSettings() {
+//        const settings = {
+//            sensitivity: parseFloat(document.querySelector('input[aria-label="Độ nhạy"]')?.value || 4.0),
+//            smoothing: parseFloat(document.querySelector('input[aria-label="Làm mượt"]')?.value || 0.2),
+//            touch_threshold: parseFloat(document.querySelector('input[aria-label="Ngưỡng chạm"]')?.value || 0.05),
+//            // Nếu sau này thêm slider khác, thêm vào đây
+//            // click_threshold: ...,
+//            // double_click_threshold: ...,
+//            // cursor_scale: ...
+//        };
+//
+//        fetch("http://127.0.0.1:8000/api/settings", {
+//            method: "POST",
+//            headers: { "Content-Type": "application/json" },
+//            body: JSON.stringify(settings)
+//        })
+//        .then(res => {
+//            if (!res.ok) throw new Error("Lỗi khi cập nhật settings");
+//            return res.json();
+//        })
+//        .then(data => {
+//            console.log("Settings đã cập nhật:", data);
+//        })
+//        .catch(err => {
+//            console.error("Lỗi gửi settings:", err);
+//        });
+//    }
+});
+
+function sendSettings() {
+    const settings = {
+        sensitivity: parseFloat(document.querySelector('input[aria-label="Độ nhạy"]')?.value || 4.0),
+        smoothing: parseFloat(document.querySelector('input[aria-label="Làm mượt"]')?.value || 0.2),
+//        touch_threshold: parseFloat(document.querySelector('input[aria-label="Ngưỡng chạm"]')?.value || 0.05),
+    };
+
+    fetch("http://127.0.0.1:8000/api/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(settings)
+    })
+    .then(res => {
+        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+        return res.json();
+    })
+    .then(data => {
+        console.log("Settings cập nhật thành công:", data);
+    })
+    .catch(err => {
+        console.error("Lỗi khi gửi settings:", err);
+    });
+}
+
+//function resetAfter(delay = 1500) {
+//    setTimeout(() => {
+//        btn.classList.remove("left-click", "right-click", "double-click");
+//        text.innerText = "Click me";
+//        isDoubleClick = false;
+//    }, delay);
+//}
+
+// CLICK TRÁI
+btn.addEventListener("click", function () {
+
+    if (isDoubleClick) return;
+
+    clearTimeout(clickTimeout);
+
+    clickTimeout = setTimeout(() => {
+        if (isDoubleClick) return;
+
+        btn.classList.remove("right-click", "double-click");
+        btn.classList.add("left-click");
+        text.innerText = "Left Click";
+        resetAfter();
+    },300);
+
+});
+
+// DOUBLE CLICK
+btn.addEventListener("dblclick", function () {
+
+    isDoubleClick = true;
+    clearTimeout(clickTimeout);
+
+    btn.classList.remove("left-click", "right-click");
+    btn.classList.add("double-click");
+    text.innerText = "Double Click";
+
+    resetAfter(2000); // để lâu hơn cho dễ nhìn
+});
+
+// CHUỘT PHẢI
+btn.addEventListener("contextmenu", function (e) {
+    e.preventDefault();
+
+    btn.classList.remove("left-click", "double-click");
+    btn.classList.add("right-click");
+    text.innerText = "Right Click";
+
+    resetAfter();
+});

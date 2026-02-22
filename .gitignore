@@ -1,0 +1,7 @@
+leapGestRecog/
+.env
+.venv/
+venv/
+.idea/
+__pycache__/
+*.pyc

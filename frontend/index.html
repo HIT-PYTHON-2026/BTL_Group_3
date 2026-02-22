@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hand Gesture Control</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1 class="title"><i class="fa-solid fa-hand-sparkles"></i>HAND GESTURE FOR CURSOR CONTROL<i
+                class="fa-solid fa-hand-sparkles"></i></h1>
+        <button class="settings-btn" id="settings-toggle">⚙️</button>
+        <!-- BẢNG CÀI ĐẶT -->
+        <div class="settings-panel" id="settings-panel">
+            <h3>Cài đặt</h3>
+
+            <div class="slider-container">
+                <label>Độ nhạy</label>
+                <div class="flex range-with-bubble">
+                    <p>0</p>
+                    <div class="range-wrapper">
+                        <input type="range" min="0" max="9" step="0.1" value="4" aria-label="Độ nhạy">
+                        <output class="range-bubble">4.0</output>
+                    </div>
+                    <p>9</p>
+                </div>
+            </div>
+
+            <div class="slider-container">
+                <label>Làm mượt</label>
+                <div class="flex range-with-bubble">
+                    <p>0</p>
+                    <div class="range-wrapper">
+                        <input type="range" min="0" max="0.7" step="0.05" value="0.2" aria-label="Làm mượt">
+                        <output class="range-bubble">0.2</output>
+                    </div>
+                    <p>0.7</p>
+                </div>
+            </div>
+
+            <div class="slider-container">
+                <label>Ngưỡng chạm</label>
+                <div class="flex range-with-bubble">
+                    <p>0</p>
+                    <div class="range-wrapper">
+                        <input type="range" min="0" max="1" step="0.05" value="0.2" aria-label="Ngưỡng chạm">
+                        <output class="range-bubble">0.2</output>
+                    </div>
+                    <p>1</p>
+                </div>
+            </div>
+
+            <!-- <div class="slider-container">
+                <label>Ngưỡng click</label>
+                <div class="range-wrapper no-flex">
+                    <input type="range" min="0" max="1" step="0.05" value="0.35">
+                    <output class="range-bubble">0.35</output>
+                </div>
+            </div>
+
+            <div class="slider-container">
+                <label>Ngưỡng double click</label>
+                <div class="range-wrapper no-flex">
+                    <input type="range" min="0" max="0.5" step="0.01" value="0.15">
+                    <output class="range-bubble">0.15</output>
+                </div>
+            </div>
+
+            <div class="slider-container">
+                <label>Độ lớn con chuột</label>
+                <div class="range-wrapper no-flex">
+                    <input type="range" min="0.5" max="2" step="0.1" value="1.0">
+                    <output class="range-bubble">1.0</output>
+                </div>
+            </div> -->
+
+            <select>
+                <option>Webcam mặc định</option>
+                <option>Camera ngoài</option>
+            </select>
+        </div>
+    </header>
+    <div class="container">
+        <!-- LEFT COLUMN -->
+        <div class="left-col">
+            <img id="video" src="" title="Live Hand Camera"></img>
+
+            <div class="test-section">
+                <h3>Thử nghiệm:</h3>
+                <div class="click-me-wrapper">
+                    <button class="btn" id="clickBtn">
+                        <span id="btnText">Nhấn vào tôi!</span>
+                    </button>
+                </div>
+                <ul>
+                    <li>Chuột trái: màu hồng</li>
+                    <li>Chuột phải: màu vàng</li>
+                    <li>Nhấn 2 lần: màu xanh lá cây</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="right-col">
+            <div class="status-box">
+                <h3>TRẠNG THÁI</h3>
+                <p class="green-dot"><strong>Đang hoạt động</strong></p>
+                <p>• Đã nhận diện Tay phải</p>
+            </div>
+
+            <h3>BẢNG ĐIỀU KHIỂN</h3>
+            <div class="control-row">
+                <button class="btn" id="start-btn" onclick="start()">Bắt đầu</button>
+                <button class="btn" id="stop-btn" onclick="stop()">Dừng</button>
+                <button class="speaker-btn">🔊</button>
+            </div>
+
+            <div class="guide-box">
+                <h3><i class="fa-solid fa-circle-info"></i> HƯỚNG DẪN CỬ CHỈ</h3>
+
+                <p><strong>Hướng dẫn chung</strong></p>
+                <ul>
+                    <li>Tay phải: di chuyển con trỏ chuột</li>
+                    <li>Tay trái: thực hiện các hành động click</li>
+                </ul>
+
+                <p><strong>Chế độ tay</strong></p>
+                <div class="gesture-item">
+                    <img src="./assets/img/Scroll.png" alt="Cử chỉ cuộn" class="guide-img">
+                    <p><strong>Cuộn:</strong> Bỏ tay trái khỏi màn hình, tay phải gập 4 ngón tay, ngón cái duỗi
+                        ra.</p>
+                </div>
+
+                <div class="gesture-item">
+
+                    <img src="./assets/img/Drag.png" alt="Cử chỉ  giữ để kéo thả" class="guide-img">
+                    <p><strong>Kéo và Thả:</strong> Giữ hành động chuột trái để kéo, buông tay để
+                        thả.</p>
+                </div>
+
+                <div class="gesture-item">
+                    <img src="./assets/img/Left Click.png" alt="Cử chỉ click cơ bản" class="guide-img">
+                    <p><strong>Nhấn:</strong> Tay trái xuất hiện trên màn hình và thực hiện cử chỉ chạm.</p>
+
+                </div>
+
+                <div class="gesture-item">
+                    <!-- <img src="./assets/img/Drop.png" alt="Tay nghỉ - lòng bàn tay mở" class="guide-img"> -->
+                    <p><strong>Nghỉ:</strong> Không thuộc bất kỳ chế độ nào ở trên.</p>
+
+                </div>
+
+                <div class="gesture-item">
+                    <img src="./assets/img/Snap.png" alt="Cử chỉ chụp màn hình" class="guide-img">
+                    <p><strong>Chụp:</strong> Trong màn hình chỉ có sự xuất hiện của tay trái mà không có tay phải. Ngón cái và ngón út tay trái duỗi ra.</p>
+                </div>
+
+                <p><strong>Hành động của chuột (tay trái)</strong></p>
+                <div class="gesture-row">
+                    <div class="gesture-col">
+                        <img src="./assets/img/Left Click.png" alt="Left click - ngón cái chạm đầu ngón trỏ"
+                            class="guide-img">
+                        <p><strong>Chuột trái:</strong> Ngón trỏ và ngón cái chạm nhau ở đầu ngón.</p>
+
+                    </div>
+
+                    <div class="gesture-col">
+                        <img src="./assets/img/Right Click.png" alt="Right click - ngón cái chạm gốc ngón trỏ"
+                            class="guide-img">
+                        <p><strong>Chuột phải:</strong> Ngón cái chạm vào gốc ngón trỏ.</p>
+
+                    </div>
+                </div>
+
+                <div class="gesture-item">
+                    <p><strong>Nhấn 2 lần</strong>:</strong> Thực hiện chuột trái 2 lần liên tiếp (trong khoảng dưới 0.3 giây).
+                    </p>
+                    <!-- <img src="./assets/img/Snap.png"
+                        alt="Double click - lặp lại cử chỉ nhanh" class="guide-img"> -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <footer>
+        Sản phẩm vĩ đại vũ trụ thế giới của nhóm 3
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
