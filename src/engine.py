@@ -48,7 +48,7 @@ class GestureEngine:
         self.running = False
         self.thread = None
         self.current_frame = None
-        self.mode = None
+        self.mode = "sleep"
         self.hand_state = "none"
 
         pyautogui.FAILSAFE = False
@@ -60,7 +60,7 @@ class GestureEngine:
 
         # Reset trạng thái lần start mới
         self.current_frame = None
-        self.mode = None
+        self.mode = "sleep"
 
         # Khởi tạo lại các object cần thiết để landmark & action hoạt động
         self.state = State()
@@ -205,6 +205,11 @@ class GestureEngine:
         self.smoothing.update_params(alpha=self.smoothing_factor, gain=self.sensitivity)
         # self.singleClick.update_params(touch_threshold=self.touch_threshold)
 
+    # Dùng trong hiển thị số tay đã có trong màn hình
     def get_hand_state(self):
         # print (self.hand_state)
         return self.hand_state
+
+    # Dùng trong lấy mode của tay hiện tại
+    def get_mode_hand(self):
+        return self.mode

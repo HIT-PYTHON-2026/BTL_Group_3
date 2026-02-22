@@ -1,9 +1,6 @@
 let socket;
 
 async function start() {
-    console.log("START CALLED");
-    console.trace();   // 🔥 in ra stack call
-
     sendSettings();
 
     await fetch("http://127.0.0.1:8000/api/start", { method: "POST" });
@@ -19,12 +16,19 @@ async function start() {
         document.getElementById("hand-status").innerText =
             "• " + formatHandState(data.hand_state);
 
+        document.getElementById("mode-status").innerText =
+            "• " + formatMode(data.mode);
+
         updateSystemStatus(data.system_state);
     };
+
     socket.onclose = function () {
-    document.getElementById("hand-status").innerText =
-        "• Chưa nhận diện tay";
-};
+        document.getElementById("hand-status").innerText =
+            "• Chưa nhận diện tay";
+
+        document.getElementById("mode-status").innerText =
+            "• Nghỉ";
+    };
 }
 
 function stop() {
@@ -70,6 +74,21 @@ function formatHandState(state) {
             return "Không phát hiện";
         default:
             return state;
+    }
+}
+
+function formatMode(mode) {
+    switch (mode) {
+        case "sleep":
+            return "Nghỉ";
+        case "drag":
+            return "Kéo và thả";
+        case "scroll":
+            return "Cuộn";
+        case "click":
+            return "Di chuyển và click";
+        default:
+            return "Nghỉ";
     }
 }
 

@@ -22,10 +22,14 @@ async def websocket_endpoint(websocket: WebSocket):
             hand_state = engine.get_hand_state()      # right / left / both / none
             system_state = "active" if engine.running else "inactive"
 
+            mode = engine.get_mode_hand()
+            # print ("type", type(mode))
+
             await websocket.send_text(json.dumps({
                 "frame": jpg,
                 "hand_state": hand_state,
-                "system_state": system_state
+                "system_state": system_state,
+                "mode": mode
             }))
 
         await asyncio.sleep(0.03)
