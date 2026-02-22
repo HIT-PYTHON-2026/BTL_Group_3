@@ -367,6 +367,14 @@ input[type=range] {
     color: #c9d1d9;
 }
 
+.status.active {
+    color: #00c853;   /* xanh */
+}
+
+.status.inactive {
+    color: #d50000;   /* đỏ */
+}
+
 /* Responsive mobile */
 @media (max-width: 768px) {
     .guide-img {

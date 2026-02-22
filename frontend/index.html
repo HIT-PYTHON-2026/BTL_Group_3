@@ -108,8 +108,8 @@
         <div class="right-col">
             <div class="status-box">
                 <h3>TRẠNG THÁI</h3>
-                <p class="green-dot"><strong>Đang hoạt động</strong></p>
-                <p>• Đã nhận diện Tay phải</p>
+                <p id="system-status" class="status inactive"> <strong>Chưa hoạt động</strong></p>
+                <p id="hand-status"> Chưa nhận diện tay </p>
             </div>
 
             <h3>BẢNG ĐIỀU KHIỂN</h3>
@@ -130,7 +130,6 @@
 
                 <p><strong>Chế độ tay</strong></p>
                 <div class="gesture-item">
-
                     <img src="./assets/img/Scroll.png" alt="Cử chỉ cuộn" class="guide-img">
                     <p><strong>Cuộn:</strong> Bỏ tay trái khỏi màn hình, tay phải gập 4 ngón tay, ngón cái duỗi
                         ra.</p>
@@ -151,8 +150,13 @@
 
                 <div class="gesture-item">
                     <!-- <img src="./assets/img/Drop.png" alt="Tay nghỉ - lòng bàn tay mở" class="guide-img"> -->
-                    <p><strong>Nghỉ:</strong> Không thuộc bất kỳ chế độ nào ở trên (tay thả lỏng).</p>
+                    <p><strong>Nghỉ:</strong> Không thuộc bất kỳ chế độ nào ở trên.</p>
 
+                </div>
+
+                <div class="gesture-item">
+                    <img src="./assets/img/Snap.png" alt="Cử chỉ chụp màn hình" class="guide-img">
+                    <p><strong>Chụp:</strong> Trong màn hình chỉ có sự xuất hiện của tay trái mà không có tay phải. Ngón cái và ngón út tay trái duỗi ra.</p>
                 </div>
 
                 <p><strong>Hành động của chuột (tay trái)</strong></p>
