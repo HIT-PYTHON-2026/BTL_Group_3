@@ -360,11 +360,23 @@ input[type=range] {
 
 .gesture-item {
     margin-bottom: 1.8rem;
+    padding-left: 1.8rem;
+    padding-right: 1.8rem;
+    border: 1px solid #D3D3D3; /* xám nhạt */
+    border-radius: 8px;        /* bo góc */
 }
 
 .gesture-item p {
     margin-bottom: 0.6rem;
     color: #c9d1d9;
+}
+
+.status.active {
+    color: #00c853;   /* xanh */
+}
+
+.status.inactive {
+    color: #d50000;   /* đỏ */
 }
 
 /* Responsive mobile */
