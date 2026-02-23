@@ -360,6 +360,10 @@ input[type=range] {
 
 .gesture-item {
     margin-bottom: 1.8rem;
+    padding-left: 1.8rem;
+    padding-right: 1.8rem;
+    border: 1px solid #D3D3D3; /* xám nhạt */
+    border-radius: 8px;        /* bo góc */
 }
 
 .gesture-item p {
