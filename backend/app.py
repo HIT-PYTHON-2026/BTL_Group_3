@@ -3,6 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware  # ← thêm dòng này
 
 from backend.api.control import router as control_router
 from backend.websocket.gesture_ws import router as ws_router
+from fastapi.staticfiles import StaticFiles
+import os
 
 app = FastAPI()
 
@@ -17,6 +19,14 @@ app.add_middleware(
     allow_methods=["*"],              # cho phép POST, GET, OPTIONS...
     allow_headers=["*"],              # cho phép Content-Type, Authorization...
 )
+
+BASE_DIR = os.getcwd()   # thư mục đang chạy uvicorn
+
+# app.mount(
+#     "/assets",
+#     StaticFiles(directory=os.path.join(BASE_DIR, "frontend", "assets")),
+#     name="assets"
+# )
 
 # Include router sau middleware
 app.include_router(control_router)
