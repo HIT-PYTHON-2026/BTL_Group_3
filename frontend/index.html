@@ -123,68 +123,74 @@
             </div>
 
             <div class="guide-box">
-                <h3><i class="fa-solid fa-circle-info"></i> HƯỚNG DẪN CỬ CHỈ</h3>
+                <h3 id="guide-toggle" class="guide-header">
+                    <i class="fa-solid fa-circle-info"></i> HƯỚNG DẪN CỬ CHỈ
+                    <span class="arrow">▼</span>
+                </h3>
+<!--                <h3><i class="fa-solid fa-circle-info"></i> HƯỚNG DẪN CỬ CHỈ</h3>-->
+                <div class="guide-content" id="guide-content">
 
-                <p><strong>Hướng dẫn chung</strong></p>
-                <ul>
-                    <li>Tay phải: di chuyển con trỏ chuột</li>
-                    <li>Tay trái: thực hiện các hành động click</li>
-                </ul>
+                    <p><strong>Hướng dẫn chung</strong></p>
+                    <ul>
+                        <li>Tay phải: di chuyển con trỏ chuột</li>
+                        <li>Tay trái: thực hiện các hành động click</li>
+                    </ul>
 
-                <p><strong>Chế độ tay</strong></p>
-                <br>
-                <div class="gesture-item">
-                    <img src="./assets/img/Scroll.png" alt="Cử chỉ cuộn" class="guide-img">
-                    <p><strong>Cuộn:</strong> Bỏ tay trái khỏi màn hình, tay phải gập 4 ngón tay, ngón cái duỗi
-                        ra.</p>
-                </div>
+                    <p><strong>Chế độ tay</strong></p>
+                    <br>
+                    <div class="gesture-item">
+                        <img src="./assets/img/Scroll.png" alt="Cử chỉ cuộn" class="guide-img">
+                        <p><strong>Cuộn:</strong> Bỏ tay trái khỏi màn hình, tay phải gập 4 ngón tay, ngón cái duỗi
+                            ra.</p>
+                    </div>
 
-                <div class="gesture-item">
+                    <div class="gesture-item">
 
-                    <img src="./assets/img/Drag.png" alt="Cử chỉ  giữ để kéo thả" class="guide-img">
-                    <p><strong>Kéo và Thả:</strong> Giữ hành động chuột trái để kéo, buông tay để
-                        thả.</p>
-                </div>
+                        <img src="./assets/img/Drag.png" alt="Cử chỉ  giữ để kéo thả" class="guide-img">
+                        <p><strong>Kéo và Thả:</strong> Giữ hành động chuột trái để kéo, buông tay để
+                            thả.</p>
+                    </div>
 
-<!--                <div class="gesture-item">-->
-<!--                    <img src="./assets/img/Left Click.png" alt="Cử chỉ click cơ bản" class="guide-img">-->
-<!--                    <p><strong>Nhấn:</strong> Tay trái xuất hiện trên màn hình và thực hiện cử chỉ chạm.</p>-->
+    <!--                <div class="gesture-item">-->
+    <!--                    <img src="./assets/img/Left Click.png" alt="Cử chỉ click cơ bản" class="guide-img">-->
+    <!--                    <p><strong>Nhấn:</strong> Tay trái xuất hiện trên màn hình và thực hiện cử chỉ chạm.</p>-->
 
-<!--                </div>-->
+    <!--                </div>-->
 
-                <div class="gesture-item">
-                    <!-- <img src="./assets/img/Drop.png" alt="Tay nghỉ - lòng bàn tay mở" class="guide-img"> -->
-                    <p><strong>Nghỉ:</strong> Không thuộc bất kỳ chế độ nào ở trên.</p>
-
-                </div>
-
-                <div class="gesture-item">
-                    <img src="./assets/img/Snap.png" alt="Cử chỉ chụp màn hình" class="guide-img">
-                    <p><strong>Chụp:</strong> Trong màn hình chỉ có sự xuất hiện của tay trái mà không có tay phải. Ngón cái và ngón út tay trái duỗi ra.</p>
-                </div>
-
-                <p><strong>Hành động của chuột (tay trái)</strong></p>
-                <div class="gesture-row">
-                    <div class="gesture-col">
-                        <img src="./assets/img/Left Click.png" alt="Left click - ngón cái chạm đầu ngón trỏ"
-                            class="guide-img">
-                        <p><strong>Chuột trái:</strong> Ngón trỏ và ngón cái chạm nhau ở đầu ngón.</p>
+                    <div class="gesture-item">
+                        <!-- <img src="./assets/img/Drop.png" alt="Tay nghỉ - lòng bàn tay mở" class="guide-img"> -->
+                        <p><strong>Nghỉ:</strong> Không thuộc bất kỳ chế độ nào ở trên.</p>
 
                     </div>
 
-                    <div class="gesture-col">
-                        <img src="./assets/img/Right Click.png" alt="Right click - ngón cái chạm gốc ngón trỏ"
-                            class="guide-img">
-                        <p><strong>Chuột phải:</strong> Ngón cái chạm vào gốc ngón trỏ.</p>
-
+                    <div class="gesture-item">
+                        <img src="./assets/img/Snap.png" alt="Cử chỉ chụp màn hình" class="guide-img">
+                        <p><strong>Chụp:</strong> Trong màn hình chỉ có sự xuất hiện của tay trái mà không có tay phải. Ngón cái và ngón út tay trái duỗi ra.</p>
                     </div>
-                </div>
 
-                <div class="gesture-col">
-                    <p><strong>Nhấn 2 lần</strong>:</strong> Thực hiện chuột trái 2 lần liên tiếp (trong khoảng dưới 0.3 giây).
-                    </p>
-                    <!-- <img src="./assets/img/Snap.png"
-                        alt="Double click - lặp lại cử chỉ nhanh" class="guide-img"> -->
+                    <p><strong>Hành động của chuột (tay trái)</strong></p>
+                    <div class="gesture-row">
+                        <div class="gesture-col">
+                            <img src="./assets/img/Left Click.png" alt="Left click - ngón cái chạm đầu ngón trỏ"
+                                class="guide-img">
+                            <p><strong>Chuột trái:</strong> Ngón trỏ và ngón cái chạm nhau ở đầu ngón.</p>
+
+                        </div>
+
+                        <div class="gesture-col">
+                            <img src="./assets/img/Right Click.png" alt="Right click - ngón cái chạm gốc ngón trỏ"
+                                class="guide-img">
+                            <p><strong>Chuột phải:</strong> Ngón cái chạm vào gốc ngón trỏ.</p>
+
+                        </div>
+                    </div>
+
+                    <div class="gesture-col">
+                        <p><strong>Nhấn 2 lần</strong>:</strong> Thực hiện chuột trái 2 lần liên tiếp (trong khoảng dưới 0.3 giây).
+                        </p>
+                        <!-- <img src="./assets/img/Snap.png"
+                            alt="Double click - lặp lại cử chỉ nhanh" class="guide-img"> -->
+                    </div>
                 </div>
             </div>
         </div>

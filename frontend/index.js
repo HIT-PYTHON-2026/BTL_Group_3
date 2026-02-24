@@ -249,3 +249,10 @@ btn.addEventListener("contextmenu", function (e) {
 
     resetAfter();
 });
+
+const guideToggle = document.getElementById("guide-toggle");
+const guideBox = document.querySelector(".guide-box");
+
+guideToggle.addEventListener("click", function () {
+    guideBox.classList.toggle("active");
+});

@@ -174,7 +174,7 @@ select {
 
 #video {
     width: 100%;
-    max-width: 800px;
+/*    max-width: 800px; */
     aspect-ratio: 4 / 3;
     border: 3px solid #388bfd;
     border-radius: 20px;
@@ -362,8 +362,10 @@ input[type=range] {
     margin-bottom: 1.8rem;
     padding-left: 1.8rem;
     padding-right: 1.8rem;
-    border: 1px solid #D3D3D3; /* xám nhạt */
-    border-radius: 8px;        /* bo góc */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
 }
 
 .gesture-item p {
@@ -377,6 +379,30 @@ input[type=range] {
 
 .status.inactive {
     color: #d50000;   /* đỏ */
+}
+
+.guide-header {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.guide-content {
+    display: none;
+    margin-top: 1rem;
+}
+
+.guide-box.active .guide-content {
+    display: block;
+}
+
+.arrow {
+    transition: transform 0.3s ease;
+}
+
+.guide-box.active .arrow {
+    transform: rotate(180deg);
 }
 
 /* Responsive mobile */
