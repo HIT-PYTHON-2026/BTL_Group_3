@@ -211,6 +211,8 @@ function updateSystemStatus(state) {
 // CLICK TRÁI
 btn.addEventListener("click", function () {
 
+    playClickSound()
+
     if (isDoubleClick) return;
 
     clearTimeout(clickTimeout);
@@ -229,6 +231,8 @@ btn.addEventListener("click", function () {
 // DOUBLE CLICK
 btn.addEventListener("dblclick", function () {
 
+    playClickSound()
+
     isDoubleClick = true;
     clearTimeout(clickTimeout);
 
@@ -241,6 +245,9 @@ btn.addEventListener("dblclick", function () {
 
 // CHUỘT PHẢI
 btn.addEventListener("contextmenu", function (e) {
+
+    playClickSound()
+
     e.preventDefault();
 
     btn.classList.remove("left-click", "double-click");
@@ -250,9 +257,38 @@ btn.addEventListener("contextmenu", function (e) {
     resetAfter();
 });
 
+// Bật tắt menu hướng dẫn
 const guideToggle = document.getElementById("guide-toggle");
 const guideBox = document.querySelector(".guide-box");
 
 guideToggle.addEventListener("click", function () {
     guideBox.classList.toggle("active");
 });
+
+// ====== ÂM THANH CLICK ======
+let soundEnabled = true;
+
+const soundToggleBtn = document.getElementById("sound-toggle");
+
+// Tạo âm thanh click
+const clickSound = new Audio("./sounds/click.mp3");
+// Cần có file click.mp3 trong thư mục này
+
+// Bật / tắt âm
+soundToggleBtn.addEventListener("click", function () {
+    soundEnabled = !soundEnabled;
+
+    if (soundEnabled) {
+        soundToggleBtn.textContent = "🔊";
+    } else {
+        soundToggleBtn.textContent = "🔇";
+    }
+});
+
+// Hàm phát âm thanh
+function playClickSound() {
+    if (soundEnabled) {
+        clickSound.currentTime = 0;
+            clickSound.play();
+    }
+}
