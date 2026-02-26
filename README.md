@@ -138,7 +138,7 @@ hand_gesture_mouse/
 
 1. **Clone repository:**
    ```bash
-   git clone <repo-url>
+   git clone https://github.com/HIT-PYTHON-2026/BTL_Group_3.git
    cd BTL_Python_Private
    ```
 
@@ -175,7 +175,6 @@ hand_gesture_mouse/
 | **Tay phải** | Di chuyển con trỏ chuột (đầu ngón trỏ) |
 | **Tay trái** | Thực hiện hành động click |
 
-> ⚠️ Camera bị lật gương, nên tay trái thực tế sẽ hiển thị bên phải trên màn hình.
 
 ### Các chế độ (Mode)
 
