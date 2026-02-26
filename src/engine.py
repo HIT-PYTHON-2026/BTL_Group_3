@@ -1,6 +1,7 @@
 import threading
 import os
 import pyautogui
+import pygame
 
 from dotenv import load_dotenv
 from src.actions.DoubleClick import DoubleClick
@@ -53,6 +54,10 @@ class GestureEngine:
 
         pyautogui.FAILSAFE = False
         pyautogui.PAUSE = 0.01
+
+        pygame.mixer.init()
+        self.click_sound = pygame.mixer.Sound("frontend/sounds/click.mp3")
+        self.sound_enabled = True
 
     def start(self):
         if self.running:
@@ -150,13 +155,19 @@ class GestureEngine:
                 #Click
                 elif self.singleClick.right_click(result):
                     pyautogui.click(button="right")
+                    if self.sound_enabled:
+                        self.click_sound.play()
                     # print ("Right")
                 elif self.singleClick.left_click(result):
                     if self.doubleClick.update(True):
                         pyautogui.doubleClick()
+                        if self.sound_enabled:
+                            self.click_sound.play()
                         # print ("Double")
                     else:
                         pyautogui.click(button="left")
+                        if self.sound_enabled:
+                            self.click_sound.play()
                         # print ("Left")
 
                 cursor = self.move.get_move_to(result)
@@ -214,3 +225,7 @@ class GestureEngine:
     # Dùng trong lấy mode của tay hiện tại
     def get_mode_hand(self):
         return self.mode
+    
+    # Dùng trong bật/tắt âm thanh
+    def set_sound(self, enabled: bool):
+        self.sound_enabled = enabled

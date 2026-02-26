@@ -19,3 +19,8 @@ def update_settings(settings: SettingsUpdate = Body(...)):
     engine.update_settings(settings)
 
     return {"status": "settings updated", "new_values": settings.dict()}
+
+@router.post("/sound")
+def toggle_sound(enabled: bool):
+    engine.set_sound(enabled)
+    return {"sound_enabled": engine.sound_enabled}
