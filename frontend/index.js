@@ -141,40 +141,40 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Hàm gửi settings lên backend
-//    function sendSettings() {
-//        const settings = {
-//            sensitivity: parseFloat(document.querySelector('input[aria-label="Độ nhạy"]')?.value || 4.0),
-//            smoothing: parseFloat(document.querySelector('input[aria-label="Làm mượt"]')?.value || 0.2),
-//            touch_threshold: parseFloat(document.querySelector('input[aria-label="Ngưỡng chạm"]')?.value || 0.05),
-//            // Nếu sau này thêm slider khác, thêm vào đây
-//            // click_threshold: ...,
-//            // double_click_threshold: ...,
-//            // cursor_scale: ...
-//        };
-//
-//        fetch("http://127.0.0.1:8000/api/settings", {
-//            method: "POST",
-//            headers: { "Content-Type": "application/json" },
-//            body: JSON.stringify(settings)
-//        })
-//        .then(res => {
-//            if (!res.ok) throw new Error("Lỗi khi cập nhật settings");
-//            return res.json();
-//        })
-//        .then(data => {
-//            console.log("Settings đã cập nhật:", data);
-//        })
-//        .catch(err => {
-//            console.error("Lỗi gửi settings:", err);
-//        });
-//    }
+    //    function sendSettings() {
+    //        const settings = {
+    //            sensitivity: parseFloat(document.querySelector('input[aria-label="Độ nhạy"]')?.value || 4.0),
+    //            smoothing: parseFloat(document.querySelector('input[aria-label="Làm mượt"]')?.value || 0.2),
+    //            touch_threshold: parseFloat(document.querySelector('input[aria-label="Ngưỡng chạm"]')?.value || 0.05),
+    //            // Nếu sau này thêm slider khác, thêm vào đây
+    //            // click_threshold: ...,
+    //            // double_click_threshold: ...,
+    //            // cursor_scale: ...
+    //        };
+    //
+    //        fetch("http://127.0.0.1:8000/api/settings", {
+    //            method: "POST",
+    //            headers: { "Content-Type": "application/json" },
+    //            body: JSON.stringify(settings)
+    //        })
+    //        .then(res => {
+    //            if (!res.ok) throw new Error("Lỗi khi cập nhật settings");
+    //            return res.json();
+    //        })
+    //        .then(data => {
+    //            console.log("Settings đã cập nhật:", data);
+    //        })
+    //        .catch(err => {
+    //            console.error("Lỗi gửi settings:", err);
+    //        });
+    //    }
 });
 
 function sendSettings() {
     const settings = {
         sensitivity: parseFloat(document.querySelector('input[aria-label="Độ nhạy"]')?.value || 4.0),
         smoothing: parseFloat(document.querySelector('input[aria-label="Làm mượt"]')?.value || 0.2),
-//        touch_threshold: parseFloat(document.querySelector('input[aria-label="Ngưỡng chạm"]')?.value || 0.05),
+        //        touch_threshold: parseFloat(document.querySelector('input[aria-label="Ngưỡng chạm"]')?.value || 0.05),
     };
 
     fetch("http://127.0.0.1:8000/api/settings", {
@@ -182,16 +182,16 @@ function sendSettings() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(settings)
     })
-    .then(res => {
-        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-        return res.json();
-    })
-    .then(data => {
-        console.log("Settings cập nhật thành công:", data);
-    })
-    .catch(err => {
-        console.error("Lỗi khi gửi settings:", err);
-    });
+        .then(res => {
+            if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+            return res.json();
+        })
+        .then(data => {
+            console.log("Settings cập nhật thành công:", data);
+        })
+        .catch(err => {
+            console.error("Lỗi khi gửi settings:", err);
+        });
 }
 
 function updateSystemStatus(state) {
@@ -210,13 +210,9 @@ function updateSystemStatus(state) {
 
 // CLICK TRÁI
 btn.addEventListener("click", function () {
-
-    playClickSound()
-
+    // playClickSound()
     if (isDoubleClick) return;
-
     clearTimeout(clickTimeout);
-
     clickTimeout = setTimeout(() => {
         if (isDoubleClick) return;
 
@@ -224,36 +220,28 @@ btn.addEventListener("click", function () {
         btn.classList.add("left-click");
         text.innerText = "Left Click";
         resetAfter();
-    },300);
+    }, 300);
 
 });
 
 // DOUBLE CLICK
 btn.addEventListener("dblclick", function () {
-
-    playClickSound()
-
+    // playClickSound()
     isDoubleClick = true;
     clearTimeout(clickTimeout);
-
     btn.classList.remove("left-click", "right-click");
     btn.classList.add("double-click");
     text.innerText = "Double Click";
-
     resetAfter(2000); // để lâu hơn cho dễ nhìn
 });
 
 // CHUỘT PHẢI
 btn.addEventListener("contextmenu", function (e) {
-
-    playClickSound()
-
+    // playClickSound()
     e.preventDefault();
-
     btn.classList.remove("left-click", "double-click");
     btn.classList.add("right-click");
     text.innerText = "Right Click";
-
     resetAfter();
 });
 
@@ -265,17 +253,20 @@ guideToggle.addEventListener("click", function () {
     guideBox.classList.toggle("active");
 });
 
-// ====== ÂM THANH CLICK ======
-let soundEnabled = true;
+// // ====== ÂM THANH CLICK ======
+// let soundEnabled = true;
 
-const soundToggleBtn = document.getElementById("sound-toggle");
+// const soundToggleBtn = document.getElementById("sound-toggle");
 
-// Tạo âm thanh click
-const clickSound = new Audio("./sounds/click.mp3");
-// Cần có file click.mp3 trong thư mục này
+// // Tạo âm thanh click
+// const clickSound = new Audio("./sounds/click.mp3");
+// // Cần có file click.mp3 trong thư mục này
 
 // Bật / tắt âm
-soundToggleBtn.addEventListener("click", function () {
+let soundEnabled = true;
+const soundToggleBtn = document.getElementById("sound-toggle");
+
+soundToggleBtn.addEventListener("click", async function () {
     soundEnabled = !soundEnabled;
 
     if (soundEnabled) {
@@ -283,12 +274,16 @@ soundToggleBtn.addEventListener("click", function () {
     } else {
         soundToggleBtn.textContent = "🔇";
     }
+
+    await fetch(`http://127.0.0.1:8000/api/sound?enabled=${soundEnabled}`, {
+        method: "POST"
+    });
 });
 
-// Hàm phát âm thanh
-function playClickSound() {
-    if (soundEnabled) {
-        clickSound.currentTime = 0;
-            clickSound.play();
-    }
-}
+// // Hàm phát âm thanh
+// function playClickSound() {
+//     if (soundEnabled) {
+//         clickSound.currentTime = 0;
+//             clickSound.play();
+//     }
+// }
