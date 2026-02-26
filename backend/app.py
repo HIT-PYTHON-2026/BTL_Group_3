@@ -3,7 +3,6 @@ from fastapi.middleware.cors import CORSMiddleware  # ← thêm dòng này
 
 from backend.api.control import router as control_router
 from backend.websocket.gesture_ws import router as ws_router
-from fastapi.staticfiles import StaticFiles
 import os
 
 app = FastAPI()

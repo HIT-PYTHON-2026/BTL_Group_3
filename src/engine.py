@@ -143,6 +143,7 @@ class GestureEngine:
             if self.mode == "click":
 
                 # Snap
+
                 if self.snap.is_snap(result):
                     img = pyautogui.screenshot()
                     img.save("screenshot.png")
